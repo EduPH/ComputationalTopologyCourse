@@ -1,5 +1,7 @@
 # Course map
 
+**Live:** <https://eduph.github.io/ComputationalTopologyCourse/map/>
+
 An interactive 3D map of the course. Each topic page is a node, coloured by area and sized by level. Arrows point from prerequisites to the topics that need them; faint lines join related pages. You can:
 
 - drag to rotate, scroll to zoom, and click a topic to focus on it and see its summary, prerequisites and what it leads to;

@@ -4,6 +4,8 @@ A living, wiki-style introduction to **computational topology** and **applied al
 
 > **About this repository.** The content was generated with AI assistance. It will be checked and updated manually, little by little, so please read it critically and [report anything that looks wrong](../../issues/new/choose). The goal is a living repository that grows with the needs of the community and is useful to anyone interested in the field.
 
+🌐 **Website:** <https://eduph.github.io/ComputationalTopologyCourse/>. Explore the course as an [interactive 3D map](https://eduph.github.io/ComputationalTopologyCourse/map/).
+
 There is no fixed syllabus or timeline. Every page is self-contained, lists its prerequisites, and links to related pages, so you can enter wherever your interest takes you.
 
 ## Start here
@@ -13,7 +15,7 @@ There is no fixed syllabus or timeline. Every page is self-contained, lists its 
 | **Learn** the ideas from the ground up | [Course](course/README.md) |
 | **Use** TDA software in my own work | [Software](software/README.md) |
 | **Follow** recent papers and trends | [Literature](literature/README.md) |
-| **Explore** everything as an interactive 3D map | [Course map](map/README.md) (live on GitHub Pages once enabled) |
+| **Explore** everything as an interactive 3D map | [Course map](https://eduph.github.io/ComputationalTopologyCourse/map/) ([how it works](map/README.md)) |
 
 ## Prerequisites
 
