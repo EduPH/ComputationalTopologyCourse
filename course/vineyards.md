@@ -111,7 +111,7 @@ The main vine moves downwards, towards the diagonal. Its death time shrinks as t
 - [Canopies and persistence bundles](canopies.md): a generalization to parameter spaces of any dimension.
 - [Multiparameter persistence](multiparameter-persistence.md): a related way to handle several parameters.
 - [Computing persistent homology](computing-persistence.md): the reduction that vineyards update.
-- [Software catalogue](../software/README.md): Dionysus implements vineyards.
+- [Software catalogue](../software/README.md): [Dionysus 2](https://mrzv.org/software/dionysus2/) implements vineyards.
 
 ## References
 

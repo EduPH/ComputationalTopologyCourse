@@ -55,6 +55,10 @@ Key results from the paper:
 - canopies define **vines even when points have multiplicity**, which is exactly where ordinary vineyards break down;
 - they give a framework for **monodromy**. For the persistent homology transform, non-trivial monodromy is linked to the existence of **non-Hausdorff points** in the canopy.
 
+### Software
+
+The Python package [canopies](https://github.com/EduPH/Canopies) (Paluzo-Hidalgo, 2026) implements augmented canopies for 1-parameter fibered filtrations. It detects non-Hausdorff (structural) points exactly and computes the trajectories of features, recording every valid continuation at such a point. It is an independent implementation that builds on the canopies of Giunti and Munch and on the linear-time [vineyard updates](vineyards.md#the-transposition-algorithm) of Cohen-Steiner, Edelsbrunner and Morozov. All core arithmetic is exact rational arithmetic, so event times and ties are never decided by floating-point comparison. Install it with `pip install canopies`.
+
 ### Why this matters
 
 Parameterized families of filtrations appear everywhere: in shape analysis (the PHT), in time-varying data, and in slicing multiparameter modules. Canopies and bundles explain the global structure of these families. In particular, they show when you can consistently follow a feature across the whole parameter space, and when you cannot. They also connect to computation: since templates are constant on strata, [shared matrix reductions](../literature/2026/2026-W51.md#shared-matrix-reduction-for-filtration-families) and vineyard updates can be reused across a stratum.
@@ -125,11 +129,13 @@ There are only finitely many distinct templates, as Hickok's theorem predicts. B
 - [Vines and vineyards](vineyards.md): the 1-parameter case.
 - [Multiparameter persistence](multiparameter-persistence.md): the algebraic approach to several parameters.
 - [Computing persistent homology](computing-persistence.md): simplex pairs come from the matrix reduction.
+- [Software catalogue](../software/README.md): the canopies package.
 - [Literature updates](../literature/README.md): new work on parameterized persistence.
 
 ## References
 
 - B. Giunti, E. Munch, "Canopies: a generalization of vines and vineyards for parameterized persistence", arXiv:2606.23859, 2026.
+- E. Paluzo-Hidalgo, *canopies: augmented canopies for 1-parameter fibered filtrations* (software), version 0.1.1, Zenodo, 2026. [doi:10.5281/zenodo.24368500](https://doi.org/10.5281/zenodo.24368500).
 - M. Hickok, "Persistence diagram bundles: a multidimensional generalization of vineyards", arXiv:2210.05124, 2022.
 - D. Cohen-Steiner, H. Edelsbrunner, D. Morozov, "Vines and vineyards by updating persistence in linear time", *SoCG*, 2006.
 - K. Turner, S. Mukherjee, D. M. Boyer, "Persistent homology transform for modeling shapes and surfaces", *Information and Inference* 3(4), 2014.

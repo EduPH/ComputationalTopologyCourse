@@ -59,6 +59,7 @@ So we need **incomplete but computable invariants** that are stable and informat
 - **Rank invariant:** $(u \le v) \mapsto \mathrm{rank}(V_u \to V_v)$. It is complete for one parameter, but not for several.
 - **Fibered barcode:** restrict the module to each line of positive slope in $\mathbb{R}^n$. This gives a 1-parameter module, which has a barcode. The collection of these barcodes is equivalent to the rank invariant. RIVET visualizes it interactively.
 - **Signed barcodes:** write the rank invariant (or the Hilbert function) as a signed sum of rectangles or hooks (Botnan, Oppermann, Oudot). This gives a barcode-like object with positive and negative bars.
+- **Interval multiplicities and interval ranks:** approximate the module by interval-decomposable ones, and count how often each interval appears, with signs (Asashiba, Gauthier, Liu). Like signed barcodes, these are barcode-like summaries that can take negative values.
 - **Minimal presentations:** a finite description by generators and relations. It is the starting point for most computations, and it is much smaller than the original bifiltration.
 
 ### Distances and stability
@@ -73,7 +74,7 @@ Practical pipelines usually:
 3. compute an invariant: fibered barcodes, Hilbert functions or signed barcodes;
 4. vectorize it for machine learning, for example with multiparameter landscapes (Vipond), multiparameter persistence images (Carrière and Blumberg), or signed-measure embeddings (Loiseaux et al.).
 
-The Python library [multipers](https://github.com/DavidLapous/multipers) implements most of this pipeline. [RIVET](https://github.com/rivetTDA/rivet) is the reference tool for exploring 2-parameter modules interactively.
+The Python library [multipers](https://github.com/DavidLapous/multipers) implements most of this pipeline. [RIVET](https://github.com/rivetTDA/rivet) is the reference tool for exploring 2-parameter modules interactively. [MPIntInv](https://github.com/Enhao-Liu/MPIntInv) computes interval-based invariants (interval multiplicities, interval ranks and signed interval multiplicities).
 
 ### Common pitfalls
 
@@ -138,7 +139,7 @@ With Rips alone, the circle's $H_1$ bar is only about 3.5 times longer than the 
 - [Vines and vineyards](vineyards.md): a 1-parameter family of filtrations, the simplest step beyond one parameter.
 - [Canopies and persistence bundles](canopies.md): persistence over a parameter space.
 - [Stability and distances between diagrams](stability-and-distances.md): interleavings, which generalize to several parameters.
-- [Software catalogue](../software/README.md): RIVET and multipers.
+- [Software catalogue](../software/README.md): RIVET, multipers and MPIntInv.
 - [Literature updates](../literature/README.md): recent work in this fast-moving area.
 
 ## References
@@ -149,6 +150,8 @@ With Rips alone, the circle's $H_1$ bar is only about 3.5 times longer than the 
 - M. B. Botnan, M. Lesnick, "An introduction to multiparameter persistence", arXiv:2203.14289, 2022.
 - M. B. Botnan, S. Oppermann, S. Oudot, "Signed barcodes for multi-parameter persistence via rank decompositions", *SoCG*, 2022.
 - H. B. Bjerkevik, M. B. Botnan, M. Kerber, "Computing the interleaving distance is NP-hard", *Found. Comput. Math.* 20, 2020.
+- H. Asashiba, E. Gauthier, E. Liu, "Interval replacements of persistence modules", arXiv:2403.08308, 2024.
+- H. Asashiba, E. Liu, "Interval multiplicities of persistence modules", arXiv:2411.11594, 2024.
 - O. Vipond, "Multiparameter persistence landscapes", *JMLR* 21, 2020.
 - M. Carrière, A. Blumberg, "Multiparameter persistence image for topological machine learning", *NeurIPS*, 2020.
 - D. Loiseaux, L. Scoccola, M. Carrière, M. B. Botnan, S. Oudot, "Stable vectorization of multiparameter persistent homology using signed barcodes as measures", *NeurIPS*, 2023.

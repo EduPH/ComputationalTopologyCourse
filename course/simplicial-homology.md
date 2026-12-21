@@ -91,7 +91,7 @@ Over the integers, homology groups can have **torsion**. For example, the real p
 | $\mathbb{F}_2$ | 1 | 1 |
 | $\mathbb{Q}$ or $\mathbb{F}_3$ | 0 | 0 |
 
-In practice this rarely matters for data, but it explains why software lets you choose the coefficient field.
+In practice this rarely matters for data, but it explains why software lets you choose the coefficient field. Some software can also tell you when it matters: [Perseus](https://people.maths.ox.ac.uk/nanda/perseus/) computes persistent homology over $\mathbb{Q}$ together with a certified list of the primes $p$ for which $\mathbb{F}_p$ gives a different barcode.
 
 ### Common pitfalls
 

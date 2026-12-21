@@ -59,7 +59,7 @@ The critical cells form a chain complex of their own, the **Morse complex**. Its
 
 For a [filtration](filtrations.md), choose a gradient vector field that is **compatible with the filtration**: only pair $\sigma$ with $\tau$ if they enter at the same time. Then the Morse complex is itself filtered, and it has the same persistent homology as the original filtration (Mischaikow and Nanda). Simplices that enter at the same time can be cancelled in pairs before the matrix reduction even starts.
 
-This idea is used for large images and volumes, where adjacent cubes often share the same value. It underlies software such as Perseus, and the algorithms of Robins, Wood and Sheppard for images. Morse–Smale complexes, implemented for example in the [Topology ToolKit](https://topology-tool-kit.github.io), are the main tool for analysing scalar fields in scientific visualization.
+This idea is used for large images and volumes, where adjacent cubes often share the same value. It underlies software such as [Perseus](https://people.maths.ox.ac.uk/nanda/perseus/), and the algorithms of Robins, Wood and Sheppard for images. Morse–Smale complexes, implemented for example in the [Topology ToolKit](https://topology-tool-kit.github.io), are the main tool for analysing scalar fields in scientific visualization.
 
 ### Finding a good gradient
 
