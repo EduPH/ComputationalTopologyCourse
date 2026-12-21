@@ -9,6 +9,17 @@
 
 **Persistence diagram bundles** generalize vineyards from one time parameter to any parameter space, such as a sphere of directions or a plane of parameters. **Canopies**, introduced in 2026, change what is tracked. Instead of following each point of the diagram, a canopy follows the *pair of simplices* that created the point. This gives a combinatorial description of parameterized persistence. It defines vines even where points collide, and it gives a clean language for monodromy. This is current research, so expect this page to change.
 
+## Learning goals
+
+This page generalises [vineyards](vineyards.md) from a time interval to an arbitrary parameter space, and presents a construction published in 2026. It is the most advanced page of the course and the one closest to current research.
+
+After working through this page, you should be able to:
+
+- define a fibered filtration and recognise vineyards, the persistent homology transform and fibered barcodes as special cases;
+- describe the structure of a persistence diagram bundle: strata, templates, and the possible absence of global vines;
+- explain the idea behind canopies (tracking simplex pairs instead of diagram points) and the difference between the A-canopy and the D-canopy;
+- explain what monodromy is in this setting.
+
 ## Content
 
 ### Fibered filtrations
@@ -47,6 +58,11 @@ Key results from the paper:
 ### Why this matters
 
 Parameterized families of filtrations appear everywhere: in shape analysis (the PHT), in time-varying data, and in slicing multiparameter modules. Canopies and bundles explain the global structure of these families. In particular, they show when you can consistently follow a feature across the whole parameter space, and when you cannot. They also connect to computation: since templates are constant on strata, [shared matrix reductions](../literature/2026/2026-W51.md#shared-matrix-reduction-for-filtration-families) and vineyard updates can be reused across a stratum.
+
+### Common pitfalls
+
+- The pairing of simplices is not unique when several simplices enter at the same time. A central result of the canopy paper is that the construction does not depend on this choice, up to homeomorphism.
+- The example below computes templates, which is the first step only. It does not build the canopy as a topological space.
 
 ## Example
 
@@ -89,6 +105,12 @@ for label, min_persistence in [("all pairs (A-canopy view)", -1.0),
 ```
 
 There are only finitely many distinct templates, as Hickok's theorem predicts. Between changes, the diagram in every direction is obtained by evaluating the same simplex pairs. Many template changes only affect zero-persistence pairs, so the D-canopy changes far less often than the A-canopy. A full canopy would also record *how* the pairs connect across each change; see the paper for the construction.
+
+## Key takeaways
+
+- Families of filtrations over a parameter space generalise vineyards, and include the persistent homology transform and fibered barcodes.
+- The parameter space splits into finitely many regions on which the list of simplex pairs is constant.
+- Tracking simplex pairs rather than diagram points keeps more information, and makes it possible to follow features through collisions and around loops.
 
 ## Exercises
 

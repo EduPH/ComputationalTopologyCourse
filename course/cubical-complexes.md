@@ -9,6 +9,17 @@
 
 Cubical complexes are built from squares, cubes and their higher-dimensional analogues instead of triangles. They are the natural structure for images, volumes and other data on a grid. Computing their homology works the same way as for simplicial complexes.
 
+## Learning goals
+
+This page is a parallel track to [simplicial complexes](simplicial-complexes.md), for data that lives on a grid. Read it if you work with images or volumes; otherwise you can skip it on a first pass.
+
+After working through this page, you should be able to:
+
+- describe elementary cubes and their faces, and compute the dimension of a cube;
+- explain why cubical complexes are preferred to triangulations for grid data;
+- turn a grayscale image into a filtered cubical complex, under both the T-construction and the V-construction, and say how the two differ;
+- interpret the $H_0$ and $H_1$ features of an image.
+
 ## Content
 
 ### Elementary cubes
@@ -35,6 +46,8 @@ Why not just triangulate? You could split every pixel into two triangles, but a 
 
 ### From images to filtered cubical complexes
 
+The rest of this page uses [filtrations](filtrations.md) and, lightly, [persistent homology](persistent-homology.md). On a first reading you can stop here and come back after those pages.
+
 A grayscale image is a function $f$ on pixels. To study its topology across all intensity thresholds, we build a [filtration](filtrations.md) of cubical complexes, $K_a = \lbrace\text{cells with value} \le a\rbrace$. There are two standard conventions:
 
 - **T-construction (top cells):** each pixel is a 2-cube (a 3-cube for voxels) carrying its intensity. A lower-dimensional cell gets the *minimum* value among the pixels that contain it, so it appears as soon as one neighbouring pixel appears. Pixels touching only at a corner are connected.
@@ -49,6 +62,11 @@ For a sublevel-set filtration of a 2D image:
 - $H_1$ classes are bright regions surrounded by darker pixels. They are born when a ring closes and die when the region is filled.
 
 The [persistence](persistent-homology.md) of these classes measures contrast. Small noisy blobs have short bars; real structures have long ones.
+
+### Common pitfalls
+
+- Always check which construction (T or V) your software uses. The two can give different diagrams for the same image.
+- A sublevel-set filtration sees dark features first. To study bright features, filter by the negated image, or use a superlevel-set filtration.
 
 ## Example
 
@@ -76,6 +94,12 @@ for dim, (birth, death) in diagram:
 ```
 
 The output shows three long-lived $H_0$ classes, one for each dark disk and one for the ring. There is also one $H_1$ class: it is born when the dark ring closes up, and it dies only when the bright region between the ring and the centre disk is filled in. All the short-lived classes caused by noise are filtered out by the threshold.
+
+## Key takeaways
+
+- Cubes replace simplices, and everything else (chains, boundary, homology) is unchanged.
+- An image becomes a filtration by thresholding its intensity. The persistence of a feature then measures its contrast.
+- The connectivity convention (T or V) is part of the definition, not an implementation detail.
 
 ## Exercises
 

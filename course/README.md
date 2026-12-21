@@ -2,6 +2,39 @@
 
 This course is a set of independent topic pages, not a sequence of lectures. Every page lists its prerequisites and links to related pages, so you can start wherever you like.
 
+## What the course is for
+
+By the end of the core pages you should be able to take a dataset (a point cloud, an image, a time series), build a filtration on it, compute its persistent homology with standard software, read the result, and judge how far it can be trusted. The later pages then show how these results feed statistics and machine learning, and where current research is heading.
+
+The course is organised in five areas:
+
+| Area | Question it answers | Pages |
+|---|---|---|
+| **Foundations** | How do we store a shape and count its holes? | [Simplicial complexes](simplicial-complexes.md), [Simplicial homology](simplicial-homology.md), [Cubical complexes](cubical-complexes.md), [Filtrations](filtrations.md) |
+| **Persistence** | How do we measure shape across all scales, and why can we trust it? | [Persistent homology](persistent-homology.md), [Diagrams and barcodes](persistence-diagrams-and-barcodes.md), [Computing persistence](computing-persistence.md), [Stability and distances](stability-and-distances.md) |
+| **Data and tools** | How do we get from raw data to a complex, and keep it small? | [Complexes from data](complexes-from-data.md), [Mapper](mapper.md), [Discrete Morse theory](discrete-morse-theory.md) |
+| **Learning and applications** | How are the results used? | [Vectorizations and machine learning](vectorizations-and-ml.md), [Applications](applications.md) |
+| **Research frontier** | What happens beyond a single filtration? | [Multiparameter persistence](multiparameter-persistence.md), [Vines and vineyards](vineyards.md), [Canopies and persistence bundles](canopies.md) |
+
+## How to study with these pages
+
+Every page has the same structure, and each part has a purpose:
+
+1. **Summary**: what the topic is, in a few sentences.
+2. **Learning goals**: where the page fits in the course, and what you should be able to do afterwards. Use the list to decide whether you need the page, and to test yourself at the end.
+3. **Content**: definitions and results, each followed by intuition or a small example. A short list of common pitfalls closes the section.
+4. **Example**: a short Python program you can run and modify. All examples were run with the libraries in the [software catalogue](../software/README.md).
+5. **Key takeaways**: the three or four ideas to remember.
+6. **Exercises**: first by hand, then with code. They follow the learning goals.
+7. **Related pages** and **References**: where to go next.
+
+Two devices tie the pages together:
+
+- **A running example.** A noisy sample of a circle appears on most pages. You will see its complex being built, its one loop appear as a long bar, the bar survive noise, and the same loop reappear in Mapper, in a vectorization and in a vineyard. Seeing one dataset through every tool is the quickest way to understand what each tool adds.
+- **Common notation.** Symbols and conventions are collected on the [Notation and conventions](notation.md) page. Consult it whenever two pages, or two programs, seem to disagree.
+
+Levels: *introductory* pages need only the [general prerequisites](../README.md#prerequisites); *intermediate* pages assume [persistent homology](persistent-homology.md); *advanced* pages are close to current research and are less settled.
+
 ## All topics
 
 | Topic | Level | Prerequisites | Status |

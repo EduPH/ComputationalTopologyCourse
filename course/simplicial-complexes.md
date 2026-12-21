@@ -9,7 +9,20 @@
 
 A simplicial complex is the basic way to represent a shape on a computer. It is a collection of vertices, edges, triangles and their higher-dimensional analogues, glued together along shared faces. Almost every construction in computational topology starts by building one.
 
+## Learning goals
+
+This is the entry point of the course. Every later page, from [homology](simplicial-homology.md) to [persistence](persistent-homology.md), computes something on the objects defined here.
+
+After working through this page, you should be able to:
+
+- define an abstract simplicial complex, and decide whether a given family of sets is one;
+- explain how an abstract complex describes a geometric shape (geometric realization, triangulation);
+- use the basic vocabulary: face, skeleton, star, link and Euler characteristic;
+- build the nerve of a cover, and state when the Nerve Lemma guarantees that it has the same shape as the covered space.
+
 ## Content
+
+A computer cannot store a continuous shape, such as a sphere, point by point. What it can store is a finite list of simple building blocks, together with the way they are glued. A simplicial complex is exactly such a list. We first describe the building blocks, then the gluing rule, and finally a general recipe (the nerve) for producing complexes from data.
 
 ### Simplices
 
@@ -58,6 +71,8 @@ Every abstract complex can be drawn as a topological space $|K|$, its **geometri
 
 A **simplicial map** $f: K \to L$ sends vertices to vertices so that every simplex of $K$ is mapped onto a simplex of $L$. It extends linearly to a continuous map $|K| \to |L|$. Simplicial maps are the combinatorial stand-in for continuous maps, and they induce maps on homology.
 
+*Example.* On the hollow triangle with vertices $a, b, c$, send $a \mapsto a$, $b \mapsto b$ and $c \mapsto a$. The edge $[b,c]$ is mapped onto the edge $[a,b]$, and the edge $[a,c]$ is squashed onto the vertex $a$. Every simplex lands on a simplex, so the map is simplicial. Note that a simplicial map may lower the dimension of a simplex, but it never raises it.
+
 ### The nerve of a cover
 
 Data rarely comes as a complex, so we need ways to build one. The most important is the nerve.
@@ -66,7 +81,17 @@ Data rarely comes as a complex, so we need ways to build one. The most important
 
 > **Nerve Lemma.** If every non-empty intersection of sets in $\mathcal{U}$ is contractible (for example, if the $U_i$ are closed convex sets in $\mathbb{R}^d$), then $N(\mathcal{U})$ is homotopy equivalent to the union $\bigcup_i U_i$.
 
+Two spaces are **homotopy equivalent** when one can be continuously deformed into the other; stretching and squashing are allowed, tearing is not. A disk is homotopy equivalent to a point, and an annulus to a circle. Homotopy equivalent spaces have the same homology, so for our purposes they have "the same shape".
+
+The intuition behind the lemma is the following. The nerve only records *which* sets overlap. The hypothesis says that the sets, and all their overlaps, have no interesting topology of their own. Under that hypothesis nothing is lost by forgetting everything except the pattern of overlaps.
+
 The Nerve Lemma is why we can trust complexes built from data. Cover a point cloud by balls; their nerve (the [Čech complex](complexes-from-data.md)) has the same topology as the union of the balls. [Mapper](mapper.md) is also a nerve construction.
+
+### Common pitfalls
+
+- A list of triangles is not yet a simplicial complex: all their edges and vertices must be included too. Most software adds them for you.
+- A simplex is determined by its vertex set. Two different edges cannot join the same two vertices, and a triangle cannot be glued to itself. Shapes that need this (such as a circle made of one edge) require more vertices.
+- The dimension of a complex is the dimension of its largest simplex. It has nothing to do with the dimension of the space the data lives in.
 
 ## Example
 
@@ -95,6 +120,12 @@ print("Euler characteristic:", chi)          # 5 - 6 + 1 = 0
 ```
 
 The complex is a filled triangle glued to a hollow triangle at a vertex, so it has one connected component and one hole: $\chi = 1 - 1 = 0$.
+
+## Key takeaways
+
+- A simplicial complex is a family of vertex sets closed under taking subsets. This one rule is all a computer needs to check.
+- The complex is combinatorial, but it stands for a topological space, its geometric realization. Topological invariants do not depend on the triangulation chosen.
+- The nerve turns a cover into a complex. The Nerve Lemma tells us when this complex has the same shape as the space, and it is the reason complexes built from data can be trusted.
 
 ## Exercises
 

@@ -9,6 +9,17 @@
 
 The bottleneck and Wasserstein distances measure how different two persistence diagrams are. The **stability theorem** says that a small change in the input causes only a small change in the diagram. This is the mathematical reason persistent homology can be trusted on noisy, real-world data.
 
+## Learning goals
+
+[Persistence diagrams](persistence-diagrams-and-barcodes.md) are only useful for data if they do not change wildly when the data changes slightly. This page defines what "change" means for diagrams and states the theorems that justify the whole method.
+
+After working through this page, you should be able to:
+
+- compute the bottleneck and 1-Wasserstein distances between two small diagrams by hand;
+- explain how the two distances differ and when each is appropriate;
+- state the stability theorem and derive from it a noise threshold for trusting features;
+- explain in words what an interleaving is, and why it leads to stability.
+
 ## Content
 
 ### Matchings
@@ -28,6 +39,8 @@ It is the cost of the worst-matched pair in the best matching. It only sees the 
 > $$W_q(D_1, D_2) = \Big( \inf_{\gamma} \sum_{p \in D_1} \Vert p - \gamma(p) \Vert_\infty^q \Big)^{1/q}.$$
 
 Wasserstein distances add up all discrepancies. They are more sensitive to many small differences, and they are the natural choice for statistics on diagrams. As $q \to \infty$, $W_q \to d_B$. Some authors use the Euclidean norm instead of $\ell^\infty$ inside; always check the convention.
+
+*Example.* Let $D_1 = \lbrace(1, 5)\rbrace$ and $D_2 = \lbrace(1.5, 5.5), (2, 2.4)\rbrace$. The natural matching sends $(1, 5)$ to $(1.5, 5.5)$, at cost $0.5$, and sends $(2, 2.4)$ to the diagonal, at cost $(2.4 - 2)/2 = 0.2$. The alternative, matching $(1, 5)$ with $(2, 2.4)$, costs $2.6$ and is much worse. So $d_B(D_1, D_2) = \max(0.5, 0.2) = 0.5$ and $W_1(D_1, D_2) = 0.5 + 0.2 = 0.7$.
 
 Essential points (with death $= \infty$) can only be matched to each other, so they are usually compared separately or removed.
 
@@ -56,6 +69,12 @@ This explains *why* stability holds: an $\varepsilon$-perturbation of the input 
 
 Both distances are solved as assignment problems on a bipartite graph that includes the diagonal. Exact bottleneck computation uses geometric matching in roughly $O(n^{1.5} \log n)$ time. Wasserstein distances are computed with the Hungarian algorithm, auction algorithms or optimal transport solvers. GUDHI (`bottleneck_distance`, `wasserstein_distance`), persim (`bottleneck`, `wasserstein`) and Hera provide implementations.
 
+### Common pitfalls
+
+- Stability bounds the distance between diagrams by the size of the perturbation *everywhere*. A single far-away outlier is a large perturbation, so Rips persistence is not robust to outliers. [Multiparameter persistence](multiparameter-persistence.md) is one answer to this.
+- Constants depend on conventions. The factor 2 in Rips stability assumes filtration values are edge lengths.
+- Libraries differ on the ground norm used inside Wasserstein distances ($\ell^\infty$ or Euclidean). Do not mix values from different libraries.
+
 ## Example
 
 Check stability empirically: perturb a point cloud and compare diagrams.
@@ -81,6 +100,12 @@ for eps in [0.01, 0.05, 0.1, 0.2]:
 ```
 
 The bottleneck distance stays below a small multiple of `eps`, as the Rips stability theorem predicts. $W_1$ grows faster, because it adds up all the small noise points.
+
+## Key takeaways
+
+- Diagrams are compared by matching their points, with the diagonal available as a partner for unmatched points.
+- The bottleneck distance measures the worst discrepancy; Wasserstein distances add up all of them.
+- Stability: a perturbation of size $\varepsilon$ moves the diagram by at most $\varepsilon$ (functions) or $2\varepsilon$ (Rips), so features with persistence well above the noise level are reliable.
 
 ## Exercises
 

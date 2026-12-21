@@ -9,6 +9,18 @@
 
 Many datasets have more than one natural scale, such as distance and density, or space and time. **Multiparameter persistence** filters by several parameters at once. The catch is that there is no complete barcode in this setting, so the field studies computable invariants instead: rank invariants, fibered barcodes, Hilbert functions and signed barcodes. It is one of the most active research areas in TDA, and practical software is now available.
 
+## Learning goals
+
+This page starts the research-frontier part of the course. It asks what happens to [persistent homology](persistent-homology.md) when a [filtration](filtrations.md) has two or more parameters, and why the clean answer of the one-parameter theory, the barcode, is no longer available.
+
+After working through this page, you should be able to:
+
+- explain, with an example, why a single filtration parameter can be insufficient;
+- define a bifiltration and a multiparameter persistence module;
+- explain what it means that there is no barcode for two or more parameters;
+- describe the main computable invariants (Hilbert function, rank invariant, fibered barcode, signed barcode) and how they are related;
+- compute a fibered barcode by restricting a bifiltration to a line.
+
 ## Content
 
 ### Why one parameter is not enough
@@ -51,7 +63,7 @@ So we need **incomplete but computable invariants** that are stable and informat
 
 ### Distances and stability
 
-The **interleaving distance** generalizes directly to $n$ parameters, and it is the universal stable distance (Lesnick). It is NP-hard to compute for $n \ge 2$ (Bjerkevik, Botnan, Kerber). Computable alternatives include the **matching distance**, the supremum of bottleneck distances over fibered barcodes, which is a lower bound for the interleaving distance.
+The **interleaving distance** generalizes directly to $n$ parameters, and it is the universal stable distance (Lesnick). It is NP-hard to compute for $n \ge 2$ (Bjerkevik, Botnan, Kerber). Computable alternatives include the **matching distance**: the supremum, over all lines of positive slope, of the (suitably weighted) bottleneck distance between the two barcodes on that line. It is a lower bound for the interleaving distance.
 
 ### Computation and vectorization
 
@@ -62,6 +74,11 @@ Practical pipelines usually:
 4. vectorize it for machine learning, for example with multiparameter landscapes (Vipond), multiparameter persistence images (Carrière and Blumberg), or signed-measure embeddings (Loiseaux et al.).
 
 The Python library [multipers](https://github.com/DavidLapous/multipers) implements most of this pipeline. [RIVET](https://github.com/rivetTDA/rivet) is the reference tool for exploring 2-parameter modules interactively.
+
+### Common pitfalls
+
+- Expecting a barcode. Any picture of a multiparameter module (a Hilbert function, a signed barcode, a fibered barcode) is an incomplete summary; two different modules can share it.
+- Forgetting the scales. The parameters usually have different units (a distance and a density, say), and the result depends on how they are normalised relative to each other.
 
 ## Example
 
@@ -101,6 +118,12 @@ for c in [0.3, 0.2, 0.15]:
 ```
 
 With Rips alone, the circle's $H_1$ bar is only about 3.5 times longer than the largest noise bar. On well-chosen lines that also use density ($c = 0.2$ or $0.15$), it is more than 30 times longer. The outliers enter late, so they can no longer create or destroy loops.
+
+## Key takeaways
+
+- Several parameters arise naturally, most often scale together with density, and they repair the sensitivity of Rips persistence to outliers.
+- For two or more parameters there is no complete discrete invariant, so one works with incomplete, computable and stable ones.
+- Restricting to a line gives ordinary one-parameter persistence; the family of all such barcodes is the fibered barcode, equivalent to the rank invariant.
 
 ## Exercises
 

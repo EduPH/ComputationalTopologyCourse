@@ -9,6 +9,18 @@
 
 Barcodes and persistence diagrams are the two standard ways to show the output of persistent homology. A barcode draws each feature as a horizontal bar from its birth to its death. A persistence diagram draws it as a point $(\text{birth}, \text{death})$ in the plane. They contain exactly the same information.
 
+## Learning goals
+
+[Persistent homology](persistent-homology.md) produced a multiset of intervals. This page is about presenting and reading that output, which is what you will actually look at in practice.
+
+After working through this page, you should be able to:
+
+- convert between a barcode and a persistence diagram;
+- read persistent Betti numbers off a diagram;
+- explain why the diagonal is part of every diagram;
+- describe sensible ways to separate signal from noise, and their limits;
+- say what a representative cycle is and why it is not unique.
+
 ## Content
 
 ### Barcodes
@@ -56,6 +68,11 @@ A diagram says *that* a loop exists, not *where*. Most software can also return 
 - **Zigzag persistence** handles sequences with maps in both directions, $K_1 \subseteq K_2 \supseteq K_3 \subseteq \dots$
 - **Persistence landscapes and images** are vector summaries of diagrams for statistics and machine learning ([see here](vectorizations-and-ml.md)).
 
+### Common pitfalls
+
+- A point close to the diagonal is not automatically noise, and a point far from it is not automatically meaningful. Persistence measures robustness to perturbation, which is related to, but not the same as, scientific importance.
+- Plots often cap infinite bars at the largest finite value. Check how your plotting function draws essential classes.
+
 ## Example
 
 ```python
@@ -83,6 +100,12 @@ plt.savefig("circle_diagram_and_barcode.png")
 ```
 
 Both panels show the same thing. In the diagram, the circle is the single $H_1$ point far above the diagonal; in the barcode, it is the single long $H_1$ bar.
+
+## Key takeaways
+
+- Barcodes and diagrams carry the same information; diagrams are better for many features and for theory.
+- The distance of a point to the diagonal is the persistence of the feature.
+- A diagram tells you that a feature exists and how robust it is. It does not tell you where the feature is; for that you need representative cycles.
 
 ## Exercises
 

@@ -9,6 +9,17 @@
 
 Discrete Morse theory, introduced by Robin Forman, pairs up cells of a complex so that the complex can be collapsed onto a much smaller one with the same homology. The unpaired cells, called **critical cells**, play the role of the critical points of a smooth function. The theory is useful in its own right, and it is a key preprocessing step for computing (persistent) homology quickly.
 
+## Learning goals
+
+This page returns to a single complex and asks how small it can be made without changing its [homology](simplicial-homology.md). The answer explains one of the main speed-ups behind [persistence software](computing-persistence.md).
+
+After working through this page, you should be able to:
+
+- perform elementary collapses and explain why they preserve homology;
+- define a discrete gradient vector field and identify its critical cells;
+- state Forman's theorem and the weak Morse inequalities, and use them to bound Betti numbers;
+- explain how a gradient compatible with a filtration reduces the cost of computing persistence.
+
 ## Content
 
 ### Motivation: collapses
@@ -26,6 +37,8 @@ $$\sigma_0 \to \tau_0 \supset \sigma_1 \to \tau_1 \supset \sigma_2 \to \dots$$
 that alternates between following an arrow and stepping down to a different face. $V$ is a **gradient vector field** (or acyclic matching) if there is no closed $V$-path.
 
 A simplex that is not in any pair is **critical**. Let $m_k$ be the number of critical $k$-simplices.
+
+*Example.* On a single edge $[a,b]$ with its two vertices, the vector field with the one arrow $a \to [a,b]$ has no closed path, and its only critical simplex is the vertex $b$. Following the arrow collapses the edge onto $b$. A path of several edges collapses onto one endpoint in the same way, one arrow at a time.
 
 Equivalently, a gradient vector field comes from a **discrete Morse function** $f : K \to \mathbb{R}$ that is "almost" monotone: each simplex has at most one face with a higher or equal value and at most one coface with a lower or equal value. The arrows point from $\sigma$ to $\tau$ when $f(\sigma) \ge f(\tau)$.
 
@@ -55,6 +68,11 @@ Finding a gradient with the *minimum* number of critical cells is NP-hard in gen
 - when stuck, declare a maximal simplex critical, remove it, and continue.
 
 Every sequence of collapses and removals of maximal simplices gives a valid (acyclic) gradient.
+
+### Common pitfalls
+
+- Not every pairing is a gradient. A closed $V$-path means the arrows chase each other around a loop, and the collapses cannot all be carried out.
+- The inequalities go one way: $m_k \ge \beta_k$. A gradient with many critical cells is still valid, only less useful.
 
 ## Example
 
@@ -108,6 +126,12 @@ print("Betti numbers of the torus: [1, 2, 1]  (each <= m_k)")
 ```
 
 The complex has 54 simplices, but only 4 are critical: $m = (1, 2, 1)$. This is the best possible result for the torus, since $m_k \ge \beta_k$. Greedy strategies do not always reach the optimum, but they usually come close.
+
+## Key takeaways
+
+- A discrete gradient pairs simplices so that each pair can be collapsed away; what remains are the critical cells.
+- The complex has the homotopy type of a complex built from the critical cells only, so $m_k \ge \beta_k$.
+- Pairing only simplices that enter a filtration at the same time preserves persistent homology, and shrinks the matrix to be reduced.
 
 ## Exercises
 

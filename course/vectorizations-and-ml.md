@@ -9,6 +9,18 @@
 
 Persistence diagrams are multisets of points, not vectors. You cannot average them, feed them to a standard classifier or put them in a neural network directly. **Vectorizations** map diagrams to vectors or functions, and **kernels** define similarities between them. Both are designed to stay stable, so that small changes in the data give small changes in the features. More recently, persistence has been built directly into deep learning as layers and loss functions.
 
+## Learning goals
+
+This page connects persistence to statistics and machine learning. It relies on [diagrams](persistence-diagrams-and-barcodes.md) as the object to be transformed, and on [stability](stability-and-distances.md) as the property a good transformation should keep.
+
+After working through this page, you should be able to:
+
+- explain why persistence diagrams cannot be used directly by standard learning methods;
+- compute the persistence landscape of a small diagram, and describe how a persistence image is built;
+- explain the role of stability, and of the weight function, in these constructions;
+- choose a vectorization or kernel for a given task;
+- describe the main ways persistence enters deep learning.
+
 ## Content
 
 ### Why diagrams need help
@@ -54,6 +66,8 @@ Kernel methods (SVMs, Gaussian processes) only need a similarity $k(D_1, D_2)$ t
 
 ### Choosing a method
 
+For a systematic comparison, see the survey by Ali et al. (2023) in the references. It reviews the vectorization methods in the literature and benchmarks them on common classification tasks.
+
 | Goal | Start with |
 |---|---|
 | Quick baseline | Betti curves or simple statistics |
@@ -61,6 +75,12 @@ Kernel methods (SVMs, Gaussian processes) only need a similarity $k(D_1, D_2)$ t
 | Classification with standard ML | Persistence images |
 | SVM or Gaussian process | Sliced Wasserstein kernel |
 | End-to-end neural network | PersLay layers or a topological loss |
+
+### Common pitfalls
+
+- Vectorizations have parameters (resolution, bandwidth, number of landscapes). Tune them by cross-validation, and fit any data-dependent ranges on the training set only.
+- Infinite bars must be handled before vectorizing: remove them, or replace the death by a chosen maximum value.
+- Always compare with a simple baseline. If Betti curves or bar statistics do as well, the extra machinery is not needed.
 
 ## Example
 
@@ -101,6 +121,12 @@ for name, vectorizer in [
 
 Both vectorizations separate the classes easily, because the circle has one prominent $H_1$ point and the blob does not. Try making the task harder by adding more noise.
 
+## Key takeaways
+
+- Diagrams form a metric space, not a vector space, so they must be mapped to vectors or compared through kernels.
+- Landscapes and images are stable, fixed-size summaries; landscapes are suited to statistics, images to general classifiers.
+- Persistence is differentiable almost everywhere, which allows topological layers and topological loss functions in neural networks.
+
 ## Exercises
 
 1. Compute and sketch the persistence landscape $\lambda_1, \lambda_2$ of the diagram $\lbrace(0, 4), (1, 3), (2, 6)\rbrace$.
@@ -118,6 +144,7 @@ Both vectorizations separate the classes easily, because the circle has one prom
 
 ## References
 
+- D. Ali, A. Asaad, M.-J. Jimenez, V. Nanda, E. Paluzo-Hidalgo, M. Soriano-Trigueros, "A survey of vectorization methods in topological data analysis", *IEEE Trans. Pattern Anal. Mach. Intell.* 45(12), 14069–14080, 2023. [doi:10.1109/TPAMI.2023.3308391](https://doi.org/10.1109/TPAMI.2023.3308391), [arXiv:2212.09703](https://arxiv.org/abs/2212.09703).
 - P. Bubenik, "Statistical topological data analysis using persistence landscapes", *JMLR* 16, 2015.
 - H. Adams et al., "Persistence images: a stable vector representation of persistent homology", *JMLR* 18, 2017.
 - J. Reininghaus, S. Huber, U. Bauer, R. Kwitt, "A stable multi-scale kernel for topological machine learning", *CVPR*, 2015.

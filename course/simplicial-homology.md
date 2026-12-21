@@ -9,7 +9,21 @@
 
 Homology turns a shape into a sequence of vector spaces $H_0, H_1, H_2, \dots$ Their dimensions, the **Betti numbers**, count connected components ($\beta_0$), independent loops ($\beta_1$), enclosed voids ($\beta_2$) and so on. Over a field such as $\mathbb{Z}/2$, computing homology is just linear algebra on boundary matrices.
 
+## Learning goals
+
+[Simplicial complexes](simplicial-complexes.md) gave us a way to store a shape. Homology is the first tool that *measures* it: it counts the holes of each dimension. All of persistence is built on the definitions of this page.
+
+After working through this page, you should be able to:
+
+- compute the boundary of a chain over $\mathbb{F}_2$;
+- explain, with examples, what cycles, boundaries and homology classes are;
+- compute Betti numbers from the ranks of boundary matrices, and check the result with the Euler–Poincaré formula;
+- explain what an induced map is and why it is the key to persistence;
+- say why we work over a field, and what can change when the field changes.
+
 ## Content
+
+The guiding idea is simple: a hole is detected by something that goes around it. A closed loop of edges that is *not* the boundary of a collection of triangles must surround a hole. Homology makes the three phrases "closed loop", "boundary of" and "the same hole" precise, using nothing more than linear algebra.
 
 We work over the field $\mathbb{F}_2 = \mathbb{Z}/2 = \lbrace0, 1\rbrace$, where $1 + 1 = 0$. This choice removes all sign bookkeeping. Most software uses $\mathbb{F}_2$ (or another small prime field) by default.
 
@@ -41,6 +55,8 @@ Because $\partial \circ \partial = 0$, every boundary is a cycle: $B_k \subseteq
 > **Definition.** The **$k$-th homology** of $K$ is the quotient vector space $H_k(K) = Z_k / B_k$. Its dimension $\beta_k = \dim H_k(K)$ is the **$k$-th Betti number**.
 
 The intuition is that a cycle which is not a boundary encloses a genuine hole. Two cycles are **homologous** (equal in $H_k$) when they differ by a boundary, so homology counts holes, not loops.
+
+*Example.* In the hollow triangle, the only non-zero 1-cycle is $z = [a,b] + [b,c] + [a,c]$. There are no triangles, so $B_1 = 0$ and $H_1 = Z_1 / B_1$ has dimension 1: one hole. In the filled triangle, the same cycle is now the boundary $\partial_2 [a,b,c]$, so $B_1 = Z_1$ and $H_1 = 0$: the hole has been filled.
 
 ### Computing Betti numbers by matrix rank
 
@@ -76,6 +92,12 @@ Over the integers, homology groups can have **torsion**. For example, the real p
 | $\mathbb{Q}$ or $\mathbb{F}_3$ | 0 | 0 |
 
 In practice this rarely matters for data, but it explains why software lets you choose the coefficient field.
+
+### Common pitfalls
+
+- $\beta_1$ counts *independent* loops, not all loops. On a torus there are infinitely many closed curves, but $\beta_1 = 2$.
+- Homologous cycles are equal in homology, not equal as chains. A homology class is a whole family of cycles that differ by boundaries.
+- Betti numbers can depend on the coefficient field when the space has torsion. If two programs disagree, check which field each one uses.
 
 ## Example
 
@@ -129,6 +151,12 @@ for s in sphere:
 st.compute_persistence(persistence_dim_max=True)  # include the top dimension
 print(st.betti_numbers())                     # [1, 0, 1]
 ```
+
+## Key takeaways
+
+- Homology is the quotient *cycles modulo boundaries*. The property $\partial \circ \partial = 0$ is what makes the quotient meaningful.
+- Over a field, computing homology is linear algebra: $\beta_k = n_k - \mathrm{rank}\ D_k - \mathrm{rank}\ D_{k+1}$.
+- Maps between complexes induce linear maps between homology groups. Persistence studies exactly these maps for the inclusions of a filtration.
 
 ## Exercises
 

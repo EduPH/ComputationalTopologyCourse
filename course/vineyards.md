@@ -9,6 +9,17 @@
 
 When a filtration changes continuously over time, its persistence diagram moves too. A **vineyard** stacks these diagrams over time, and each point traces a curve called a **vine**. Thanks to stability, the vines are continuous. They can be updated cheaply each time two simplices swap places in the filtration order, so there is no need to recompute persistence from scratch.
 
+## Learning goals
+
+Until now the filtration was fixed. This page lets it move in time. It uses [stability](stability-and-distances.md) to show that the diagram moves continuously, and the [matrix reduction](computing-persistence.md) to follow it efficiently.
+
+After working through this page, you should be able to:
+
+- define a vineyard and a vine, and explain why vines are continuous;
+- explain why the pairing can change only when two simplices swap order, and what a transposition update does;
+- give examples of time-varying filtrations, including the persistent homology transform;
+- describe the situations in which individual vines are not well defined.
+
 ## Content
 
 ### Time-varying filtrations
@@ -48,6 +59,11 @@ Between transpositions, the pairing is fixed, so each vine is simply $(f_t(\sigm
 
 These problems motivate [persistence bundles and canopies](canopies.md), which track pairs of simplices instead of points.
 
+### Common pitfalls
+
+- A vineyard is not the same as computing diagrams at many times and plotting them together. The vines require knowing *which* point at one time continues as which point at the next.
+- Matching consecutive diagrams by bottleneck distance approximates the vines, but it can connect the wrong points when two points are close. The transposition algorithm follows the simplex pairs and does not have this problem.
+
 ## Example
 
 A circle that is squashed into a segment. We follow the main $H_1$ point over time, and check that the diagram moves no faster than stability allows.
@@ -75,6 +91,12 @@ for t in times:
 ```
 
 The main vine moves downwards, towards the diagonal. Its death time shrinks as the ellipse gets flatter, and it disappears at the end, when the shape becomes a segment. Every step respects the stability bound.
+
+## Key takeaways
+
+- A continuously changing filtration gives a continuously changing diagram; stacking the diagrams over time gives the vineyard.
+- Between two changes of simplex order the pairing is constant, and each change can be handled in linear time.
+- Vines can fail to be well defined when points collide or when the parameter space is a loop, which motivates [canopies](canopies.md).
 
 ## Exercises
 

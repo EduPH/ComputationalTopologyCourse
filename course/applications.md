@@ -9,6 +9,17 @@
 
 This page is an overview of where computational topology is used. Each section names a concrete problem, the tool that was used, and why topology helped, with pointers to the relevant topic pages. It is not a complete survey. For the latest work, see the [literature updates](../literature/README.md).
 
+## Learning goals
+
+This page looks back over the whole course from the point of view of use. Each application combines several earlier pages, so it is also a good place to check how the pieces fit together.
+
+After working through this page, you should be able to:
+
+- judge whether a problem is a good candidate for topological methods;
+- describe the typical TDA pipeline and name the choice to be made at each stage;
+- match a type of data (point cloud, image, time series, network) with a suitable construction and summary;
+- read an applied TDA paper critically: what was computed, on what filtration, and what the topology added.
+
 ## Content
 
 ### When is topology the right tool?
@@ -20,6 +31,20 @@ TDA tends to help when:
 - you want a **multi-scale** summary instead of committing to one scale.
 
 It is less helpful when the signal is a simple linear trend, or when there is too little data to estimate shape.
+
+### A typical pipeline
+
+Almost every application below follows the same five stages. Each stage corresponds to pages of this course.
+
+| Stage | Choice to make | Course pages |
+|---|---|---|
+| 1. Represent the data | point cloud, distance matrix, image, graph, time series (delay embedding) | [Complexes from data](complexes-from-data.md), [Cubical complexes](cubical-complexes.md) |
+| 2. Build a filtration | Rips, alpha, sublevel sets, or several parameters | [Filtrations](filtrations.md), [Multiparameter persistence](multiparameter-persistence.md) |
+| 3. Compute | persistent homology (which degrees, which software) or a Mapper graph | [Computing persistent homology](computing-persistence.md), [Mapper](mapper.md) |
+| 4. Summarise | diagrams, distances between them, vectorizations | [Diagrams and barcodes](persistence-diagrams-and-barcodes.md), [Stability and distances](stability-and-distances.md), [Vectorizations](vectorizations-and-ml.md) |
+| 5. Conclude | statistics, a learning model, or a visual interpretation, always compared with a non-topological baseline | this page |
+
+When you read the tables below, try to identify these stages in each row.
 
 ### Biology and medicine
 
@@ -79,6 +104,12 @@ It is less helpful when the signal is a simple linear trend, or when there is to
 | The cosmic web (filaments, walls, voids) | Discrete Morse theory (DisPerSE), persistent homology | It identifies filaments and voids in galaxy surveys. |
 | Constraining reionization | Betti curves of galaxy positions | These summary statistics compete with standard clustering statistics ([see week 51, 2026](../literature/2026/2026-W51.md#lyman-α-emitter-clustering-in-3d-during-reionization-forecasts-for-the-roman-space-telescope)). |
 
+### Common pitfalls
+
+- Using topology because it is available, not because the question is about shape. Start from the question.
+- Skipping the baseline. A topological feature is convincing when it adds something to standard descriptors, or explains something they cannot.
+- Over-interpreting a single diagram. Check robustness with subsampling, with noise, and with other parameter choices.
+
 ## Example
 
 Detect periodicity in a time series with a sliding-window embedding.
@@ -104,6 +135,12 @@ for name, signal in [("periodic", periodic), ("noise", noise)]:
 ```
 
 The periodic signal produces one prominent $H_1$ class (a loop in the embedding). The noise has only small ones. The ratio between the largest persistence and the size of the cloud is a simple periodicity score.
+
+## Key takeaways
+
+- Topology is useful when shape (connectivity, loops, voids, branches) carries the signal and robustness to noise and coordinates matters.
+- Applications share one pipeline: represent, filter, compute, summarise, conclude.
+- The contribution of topology should be stated explicitly and tested against a baseline.
 
 ## Exercises
 

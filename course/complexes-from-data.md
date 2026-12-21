@@ -9,6 +9,17 @@
 
 To use topology on a point cloud, we connect nearby points into a complex at each scale and get a filtration. The Čech, Vietoris–Rips, alpha and witness complexes, and their sparse variants, trade off theoretical guarantees, size and computational cost. Choosing among them is often the most important practical decision in a TDA pipeline.
 
+## Learning goals
+
+So far, complexes and filtrations were given. This page answers the practical question of where they come from when the data is a set of points. It applies the [nerve](simplicial-complexes.md#the-nerve-of-a-cover) from the first page and produces the [filtrations](filtrations.md) that [persistent homology](persistent-homology.md) consumes.
+
+After working through this page, you should be able to:
+
+- define the Čech, Vietoris–Rips and alpha complexes of a point cloud;
+- explain how they are related (Nerve Lemma, interleaving) and what each one guarantees;
+- convert between the conventions used for filtration values (radius, edge length, squared radius);
+- choose a suitable construction for a given dataset, taking size and dimension into account.
+
 ## Content
 
 Throughout, $X = \lbrace x_1, \dots, x_N\rbrace$ is a finite set of points in a metric space, and $B(x, r)$ is the closed ball of radius $r$.
@@ -69,6 +80,12 @@ For large $N$, pick a small set of **landmarks** $L \subset X$. The other points
 | Weighted points (molecules, varying radii) | Weighted alpha complex |
 | Grid data (images) | [Cubical complex](cubical-complexes.md) instead |
 
+### Common pitfalls
+
+- Mixing conventions. A feature that dies at 1.74 in one library and at 0.87 in another may be the same feature, measured as an edge length and as a radius.
+- Building a Rips complex with no limit on dimension or edge length. The number of simplices explodes; set both limits explicitly.
+- Using the alpha complex in high dimension. The Delaunay triangulation grows exponentially with the ambient dimension.
+
 ## Example
 
 Compare the size of the Rips and alpha complexes on the same data, and check that they find the same circle.
@@ -98,6 +115,12 @@ print("Alpha circle, as radii:", longest_h1(alpha, np.sqrt))
 ```
 
 The alpha complex has under two thousand simplices against several million for Rips, and it finds the same main feature. Both circles are born at the same radius. Their deaths differ, as the interleaving predicts. The alpha circle dies when the balls cover the centre of the circle, which happens at the distance from the centre to the nearest sample point: here about $0.87$, or $1$ for a perfect unit circle. The Rips circle dies earlier, at about $0.78$ here, or $\sqrt{3}/2 \approx 0.87$ for a perfect circle. This is because Rips fills in a triangle as soon as its three edges are short enough, before the balls actually cover its interior.
+
+## Key takeaways
+
+- All these complexes approximate the union of balls around the data, at every radius.
+- Čech and alpha are exact (by the Nerve Lemma); Rips is an approximation that needs only distances and is easy to compute.
+- Alpha for low-dimensional point clouds, Rips for everything else, and landmark or sparse constructions when the data is large.
 
 ## Exercises
 

@@ -37,7 +37,7 @@ map/          Interactive 3D map of the course, built from these files
 _templates/   Templates used to write new pages
 ```
 
-Every course page follows the same template ([`_templates/topic-page.md`](_templates/topic-page.md)): prerequisites, summary, content, examples, related pages and references.
+Every course page follows the same template ([`_templates/topic-page.md`](_templates/topic-page.md)): prerequisites, summary, learning goals, content with common pitfalls, a runnable example, key takeaways, exercises, related pages and references. See [how to study with these pages](course/README.md#how-to-study-with-these-pages).
 
 ## Give feedback
 

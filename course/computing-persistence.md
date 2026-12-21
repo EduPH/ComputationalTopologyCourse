@@ -9,6 +9,17 @@
 
 The standard algorithm for persistent homology is Gaussian elimination on the **boundary matrix** of a filtered complex, with columns processed in filtration order. The birth–death pairs can be read directly from the reduced matrix. Modern software adds optimizations such as clearing, cohomology and apparent pairs to scale to millions of simplices.
 
+## Learning goals
+
+[Persistent homology](persistent-homology.md) was defined abstractly. This page shows that computing it is one matrix reduction, and explains what makes that reduction fast or slow in practice. It also prepares [vineyards](vineyards.md), which update the reduction instead of recomputing it.
+
+After working through this page, you should be able to:
+
+- write the boundary matrix of a small filtration;
+- run the standard column reduction by hand and read the persistence pairs from the reduced matrix;
+- explain why the size of the complex, more than the algorithm, limits what can be computed;
+- name the main optimizations used by modern software and the idea behind each.
+
 ## Content
 
 ### The boundary matrix of a filtration
@@ -39,6 +50,20 @@ The result is a matrix $R = DV$, where $V$ is upper triangular and invertible. $
 
 The pairing does not depend on which column operations were used, as long as they only add earlier columns to later ones. Pairs with $f(\sigma_i) = f(\sigma_j)$ are bars of length zero and are usually not reported.
 
+### A worked example
+
+Take the hollow triangle with the order $\sigma_1 = a$, $\sigma_2 = b$, $\sigma_3 = c$, $\sigma_4 = ab$, $\sigma_5 = bc$, $\sigma_6 = ac$. Only the edge columns are non-zero:
+
+| Column | Initial entries (rows) | low |
+|---|---|---|
+| $\sigma_4 = ab$ | $a, b$ | 2 |
+| $\sigma_5 = bc$ | $b, c$ | 3 |
+| $\sigma_6 = ac$ | $a, c$ | 3 |
+
+Columns 4 and 5 have different lows, so they are already reduced. Column 6 has the same low as column 5, so we add column 5 to it and get $\lbrace a, b\rbrace$, with low 2. That collides with column 4; adding column 4 gives the zero column.
+
+Reading the result: $\mathrm{low}(4) = 2$ pairs $b$ with $ab$, and $\mathrm{low}(5) = 3$ pairs $c$ with $bc$. These are the two components that die. The vertex $a$ is unpaired: it is the essential $H_0$ class. The edge $ac$ has a zero column and is unpaired: it is the essential $H_1$ class, the loop. Compare this with the "creates or destroys" reasoning on the [Filtrations](filtrations.md#simplex-wise-filtrations) page: it is the same bookkeeping, done by linear algebra.
+
 ### Complexity
 
 The reduction takes $O(n^3)$ operations in the worst case, where $n$ is the number of simplices. Matrix multiplication methods improve this to $O(n^\omega)$. In practice the matrices are very sparse and reduction is often close to linear time.
@@ -62,6 +87,11 @@ Ripser combines most of these ideas, which is why it is often orders of magnitud
 ### Representatives
 
 The matrix $V$ also stores the information about cycles. For a pair $(i, j)$, column $j$ of $R$ is a cycle that represents the class killed by $\sigma_j$. For an essential class, column $j$ of $V$ is a representative cycle. Computing $V$ costs extra memory, so many libraries make it optional.
+
+### Common pitfalls
+
+- Column additions must go from left to right only (earlier columns added to later ones). Other operations still compute the rank, but they destroy the pairing.
+- Asking for one more homology dimension is expensive: $H_2$ of a Rips complex needs all tetrahedra. Compute only the dimensions you need.
 
 ## Example
 
@@ -110,6 +140,12 @@ theirs = sorted((d, round(b, 6), round(e, 6)) for d, (b, e) in st.persistence() 
 print("same barcode as GUDHI:", ours == theirs)
 print("H1:", [p for p in ours if p[0] == 1 and p[2] - p[1] > 0.1])
 ```
+
+## Key takeaways
+
+- Persistence is computed by reducing one boundary matrix, with columns in filtration order.
+- The lowest entry of each reduced column pairs a destroyer with the creator it kills; unpaired creators are essential classes.
+- In practice, the number of simplices is the bottleneck. Choosing a small complex and using an optimized library matter more than the worst-case complexity.
 
 ## Exercises
 

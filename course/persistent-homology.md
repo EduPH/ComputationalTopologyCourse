@@ -9,6 +9,17 @@
 
 Persistent homology tracks topological features (components, loops, voids) as a [filtration](filtrations.md) grows. It records when each feature is **born** and when it **dies**. Features that live for a long range of the parameter are treated as signal; short-lived ones are treated as noise. This is the central tool of topological data analysis.
 
+## Learning goals
+
+This is the central page of the course. It combines [homology](simplicial-homology.md), which measures one complex, with [filtrations](filtrations.md), which provide a family of complexes, into a single multi-scale invariant.
+
+After working through this page, you should be able to:
+
+- explain why homology at a single scale is not enough for data;
+- define a persistence module, and the birth and death of a class, including the elder rule;
+- state the structure theorem and explain what it means for the barcode to be a complete invariant;
+- predict and read the barcode of a simple filtration or point cloud.
+
 ## Content
 
 ### The problem it solves
@@ -33,6 +44,8 @@ Let $\gamma$ be a homology class in $V_a$.
 
 The rule that, when two classes merge, the *younger* one dies is called the **elder rule**. It makes the pairing well defined. The **persistence** of the class is $b - a$. A class that never dies has death $= \infty$; it is called an **essential** class.
 
+*Example.* Let vertices $a$, $b$, $c$ enter at times 0, 1 and 2, the edge $ab$ at time 3 and the edge $bc$ at time 4. In degree 0, three classes are born, at times 0, 1 and 2. At time 3 the components of $a$ and $b$ merge; $b$ is younger, so its class dies and we record the interval $[1, 3)$. At time 4 the component of $c$ (born at 2) merges with the component that contains $a$ (born at 0); the younger class dies and we record $[2, 4)$. The class of $a$ never dies: $[0, \infty)$.
+
 The **persistent homology groups** are the images
 
 $$H_k^{a,b} = \mathrm{im}\big(H_k(K_a) \to H_k(K_b)\big),$$
@@ -55,7 +68,14 @@ For a point cloud sampled from a circle, the Vietoris–Rips barcode has:
 - in $H_0$, many short bars (points joining up quickly) and one infinite bar (the single component);
 - in $H_1$, one long bar (the circle) and possibly a few short bars from noise.
 
-The length of a bar measures how robust the feature is. The [stability theorem](stability-and-distances.md) makes this precise: perturbing the data by $\varepsilon$ moves each bar endpoint by at most $\varepsilon$, up to matching.
+The length of a bar measures how robust the feature is. The [stability theorem](stability-and-distances.md) makes this precise: a small perturbation of the data moves the endpoints of each bar by a correspondingly small amount, so long bars cannot be created or destroyed by small noise.
+
+### Common pitfalls
+
+- A bar is a homology *class*, not a particular cycle. Many different loops can represent the same bar.
+- "Long" is relative to the scale of the data. Rescaling the point cloud rescales every bar, so compare bars with each other, not with a fixed number.
+- In a Vietoris–Rips filtration every point is present from the start, so all $H_0$ bars are born at 0. Their deaths are the merge scales, exactly as in single-linkage clustering.
+- Filtration values follow conventions (radius, diameter, squared radius). Check them before comparing the output of two programs; see [Complexes from data](complexes-from-data.md).
 
 ## Example
 
@@ -90,6 +110,12 @@ print("longest H1 bar:", h1_gudhi[np.argmax(h1_gudhi[:, 1] - h1_gudhi[:, 0])])
 ```
 
 Note the convention: ripser.py uses the edge length as the filtration value, as does GUDHI's `RipsComplex`, so the two outputs agree.
+
+## Key takeaways
+
+- Persistent homology is the homology of a filtration together with the maps induced by the inclusions.
+- Each feature has a birth and a death, and the elder rule decides which class dies when two merge.
+- With one parameter and field coefficients, the barcode describes the persistence module completely. This is what makes the theory so usable, and it is what fails for [several parameters](multiparameter-persistence.md).
 
 ## Exercises
 

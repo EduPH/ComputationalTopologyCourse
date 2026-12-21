@@ -9,6 +9,17 @@
 
 Mapper builds a small graph that summarizes the shape of a high-dimensional dataset. It does this by covering the range of a **filter** (or lens) function, clustering the data points that fall in each piece of the cover, and connecting clusters that share points. The resulting graph shows branches, loops and flares that are hard to see in other ways. Mapper is widely used for exploratory data analysis, especially in biology and medicine.
 
+## Learning goals
+
+Mapper is independent of persistent homology: it needs only [simplicial complexes](simplicial-complexes.md) and the nerve. Where persistence gives a numerical summary of shape, Mapper gives a picture of it, which makes the two complementary.
+
+After working through this page, you should be able to:
+
+- describe the four inputs and three steps of the Mapper construction;
+- explain why Mapper is a nerve, and how it relates to the Reeb graph;
+- predict the Mapper graph of a simple shape for a given filter function;
+- discuss how the parameters affect the output, and how to guard against artefacts.
+
 ## Content
 
 ### The construction
@@ -49,6 +60,12 @@ Mapper graphs can change a lot with these parameters. Good practice is to vary t
 
 A famous application found a subgroup of breast cancers with excellent survival, invisible to standard clustering, as a flare in a Mapper graph (Nicolau, Levine, Carlsson, 2011).
 
+### Common pitfalls
+
+- Reading too much into one graph. A branch or loop that appears for a single choice of parameters may be an artefact of the cover.
+- Forgetting the filter. Mapper can only show structure that the filter function separates; two different filters can give very different graphs of the same data.
+- Treating node positions as meaningful. Only the connectivity of the graph is defined; the layout is chosen by the drawing software.
+
 ## Example
 
 Mapper of a noisy circle, using the $x$ coordinate as the filter, with [KeplerMapper](https://kepler-mapper.scikit-tda.org). The graph should be a cycle.
@@ -77,6 +94,12 @@ mapper.visualize(graph, path_html="circle_mapper.html", title="Mapper of a circl
 ```
 
 Open `circle_mapper.html` in a browser for an interactive view. Each interval of $x$ in the middle of the range contains two clusters (top and bottom of the circle), and the two ends close the loop.
+
+## Key takeaways
+
+- Mapper = cover the filter values, pull the cover back to the data, cluster, take the nerve.
+- It is a discrete approximation of the Reeb graph of the filter function.
+- It is an exploratory tool: vary the parameters and trust only what persists across them.
 
 ## Exercises
 
