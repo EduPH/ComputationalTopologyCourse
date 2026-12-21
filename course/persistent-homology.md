@@ -30,6 +30,7 @@ Persistent homology tracks when topological features (components, loops, voids) 
 - [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md): how the results are shown
 - [Computing persistent homology](computing-persistence.md): how it is computed
 - [Stability and distances between diagrams](stability-and-distances.md): why it is robust to noise
+- [Multiparameter persistence](multiparameter-persistence.md): filtering by several parameters at once
 
 ## References
 

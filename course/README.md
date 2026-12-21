@@ -17,6 +17,9 @@ This course is a set of independent topic pages, not a sequence of lectures. Eve
 | [Complexes from data: Vietoris–Rips, Čech and alpha](complexes-from-data.md) | introductory | [Simplicial complexes](simplicial-complexes.md), [Filtrations](filtrations.md) | stub |
 | [Mapper](mapper.md) | introductory | [Simplicial complexes](simplicial-complexes.md) | stub |
 | [Discrete Morse theory](discrete-morse-theory.md) | intermediate | [Simplicial homology over a field](simplicial-homology.md) | stub |
+| [Multiparameter persistence](multiparameter-persistence.md) | advanced | [Persistent homology](persistent-homology.md), [Filtrations](filtrations.md) | stub |
+| [Vines and vineyards](vineyards.md) | intermediate | [Persistent homology](persistent-homology.md), [Computing persistent homology](computing-persistence.md), [Stability and distances between diagrams](stability-and-distances.md) | stub |
+| [Canopies and persistence bundles](canopies.md) | advanced | [Vines and vineyards](vineyards.md) | stub |
 | [Vectorizations and machine learning](vectorizations-and-ml.md) | intermediate | [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md), [Stability and distances between diagrams](stability-and-distances.md) | stub |
 | [Applications](applications.md) | introductory | [Persistent homology](persistent-homology.md) | stub |
 
@@ -40,6 +43,11 @@ graph LR
   PD --> VM[Vectorizations and ML]
   ST --> VM
   PH --> AP[Applications]
+  PH --> MP[Multiparameter persistence]
+  CP --> VY[Vines and vineyards]
+  ST --> VY
+  VY --> CA[Canopies and persistence bundles]
+  MP -.- CA
 ```
 
 ## Suggested reading paths
@@ -54,6 +62,8 @@ graph LR
 
 **I work with images.** [Cubical complexes](cubical-complexes.md) → [Filtrations](filtrations.md) → [Persistent homology](persistent-homology.md).
 
+**Beyond one parameter (research frontier).** [Persistent homology](persistent-homology.md) → [Vines and vineyards](vineyards.md) → [Canopies and persistence bundles](canopies.md), and [Multiparameter persistence](multiparameter-persistence.md).
+
 **I care about algorithms.** [Simplicial homology](simplicial-homology.md) → [Computing persistent homology](computing-persistence.md) → [Discrete Morse theory](discrete-morse-theory.md).
 
 ## Textbooks and surveys
@@ -61,6 +71,7 @@ graph LR
 - H. Edelsbrunner, J. Harer, *Computational Topology: An Introduction*, AMS, 2010.
 - T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022.
 - S. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS, 2015.
+- M. B. Botnan, M. Lesnick, "An introduction to multiparameter persistence", arXiv:2203.14289, 2022.
 - G. Carlsson, "Topology and data", *Bull. AMS* 46(2), 2009.
 - R. Ghrist, "Barcodes: the persistent topology of data", *Bull. AMS* 45(1), 2008.
 - F. Chazal, B. Michel, "An introduction to topological data analysis: fundamental and practical aspects for data scientists", *Frontiers in AI* 4, 2021.

@@ -12,4 +12,4 @@ A weekly look at new work in computational topology. Each paper gets two lines: 
 
 ## How entries are chosen
 
-Each week we search arXiv for new preprints on persistent homology, TDA, Mapper, multiparameter and zigzag persistence, discrete Morse theory and topological deep learning. Then we keep the ones with a clear contribution. Summaries are based on the abstracts. Want a paper included? [Suggest a paper](../../../issues/new?template=suggest-paper.md).
+Each week we search arXiv for new preprints on persistent homology, TDA, Mapper, multiparameter and zigzag persistence, vineyards and canopies, discrete Morse theory and topological deep learning. Then we keep the ones with a clear contribution. Summaries are based on the abstracts. Want a paper included? [Suggest a paper](../../../issues/new?template=suggest-paper.md).

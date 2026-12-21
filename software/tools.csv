@@ -14,6 +14,8 @@ HomCloud,Python/C++,Python,"PH, inverse analysis (optimal cycles), cubical and a
 teaspoon,Python,Python,TDA for time series and signals,see repository,1.6.3 (2026-11),https://github.com/TeaspoonTDA/teaspoon,Time-series focus.
 torch-topological,Python,Python (PyTorch),Topological layers and losses for deep learning,BSD-3-Clause,0.1.9 (2025-10),https://github.com/aidos-lab/pytorch-topological,Differentiable TDA in PyTorch.
 Ripser++,CUDA/C++,Python,GPU-accelerated Vietoris–Rips PH,MIT,1.1.2 (2021-05),https://github.com/simonzhang00/ripser-plusplus,No release since 2021.
+multipers,Python (C++ core),Python,"Multiparameter persistence: signed barcodes, slicing, Hilbert functions, vectorizations, differentiable layers",GPL-3.0,2.7.2 (2026-12),https://github.com/DavidLapous/multipers,Main Python library for multiparameter persistence; builds on GUDHI.
+RIVET,C++,"GUI, CLI","2-parameter persistence: fibered barcodes, Hilbert function, minimal presentations, interactive visualization",see repository,not verified,https://github.com/rivetTDA/rivet,Reference tool for exploring 2-parameter modules.
 Ripserer.jl,Julia,Julia,"Rips, cubical, alpha PH; representatives; plotting",see repository,not verified,https://github.com/mtsch/Ripserer.jl,Main Julia option.
 TDA (R),R (C++ core),R,PH via GUDHI/Dionysus/PHAT; landscapes; confidence sets,GPL-3.0,1.9.4.1 (2026-12),https://cran.r-project.org/package=TDA,Statistics-oriented.
 TDAstats,R (C++ core),R,Rips PH via Ripser; plotting; hypothesis tests,GPL-3.0,0.4.2 (2026-02),https://cran.r-project.org/package=TDAstats,Lightweight R pipeline.

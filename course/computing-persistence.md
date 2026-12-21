@@ -30,6 +30,7 @@ The standard algorithm reduces the boundary matrix of a filtered complex by colu
 
 - [Software catalogue](../software/README.md): libraries that implement these algorithms
 - [Discrete Morse theory](discrete-morse-theory.md): shrinking complexes before computing
+- [Vines and vineyards](vineyards.md): updating persistence as the filtration changes
 
 ## References
 

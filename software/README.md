@@ -16,6 +16,8 @@ A catalogue of libraries and tools for computational topology.
 | Explore a dataset with Mapper | [KeplerMapper](https://kepler-mapper.scikit-tda.org), GUDHI |
 | Put topology into a deep learning model | [torch-topological](https://github.com/aidos-lab/pytorch-topological), [Oineus](https://github.com/mrzv/oineus) |
 | Use a scikit-learn style pipeline | [giotto-tda](https://github.com/giotto-ai/giotto-tda) |
+| Go beyond one parameter (multiparameter persistence) | [multipers](https://github.com/DavidLapous/multipers), [RIVET](https://github.com/rivetTDA/rivet) |
+| Track persistence as a filtration changes (vineyards) | [Dionysus 2](https://www.mrzv.org/software/dionysus2) |
 | Work in R | [TDA](https://cran.r-project.org/package=TDA), [TDAstats](https://cran.r-project.org/package=TDAstats) |
 | Work in Julia | [Ripserer.jl](https://github.com/mtsch/Ripserer.jl) |
 | Analyse scalar fields and simulations | [Topology ToolKit](https://topology-tool-kit.github.io) |
@@ -39,6 +41,8 @@ A catalogue of libraries and tools for computational topology.
 | [teaspoon](https://github.com/TeaspoonTDA/teaspoon) | Python | Python | TDA for time series and signals | see repository | 1.6.3 (2026-11) | Time-series focus. |
 | [torch-topological](https://github.com/aidos-lab/pytorch-topological) | Python | Python (PyTorch) | Topological layers and losses for deep learning | BSD-3-Clause | 0.1.9 (2025-10) | Differentiable TDA in PyTorch. |
 | [Ripser++](https://github.com/simonzhang00/ripser-plusplus) | CUDA/C++ | Python | GPU-accelerated Vietoris–Rips PH | MIT | 1.1.2 (2021-05) | No release since 2021. |
+| [multipers](https://github.com/DavidLapous/multipers) | Python (C++ core) | Python | Multiparameter persistence: signed barcodes, slicing, Hilbert functions, vectorizations, differentiable layers | GPL-3.0 | 2.7.2 (2026-12) | Main Python library for multiparameter persistence; builds on GUDHI. |
+| [RIVET](https://github.com/rivetTDA/rivet) | C++ | GUI, CLI | 2-parameter persistence: fibered barcodes, Hilbert function, minimal presentations, interactive visualization | see repository | not verified | Reference tool for exploring 2-parameter modules. |
 | [Ripserer.jl](https://github.com/mtsch/Ripserer.jl) | Julia | Julia | Rips, cubical, alpha PH; representatives; plotting | see repository | not verified | Main Julia option. |
 | [TDA (R)](https://cran.r-project.org/package=TDA) | R (C++ core) | R | PH via GUDHI/Dionysus/PHAT; landscapes; confidence sets | GPL-3.0 | 1.9.4.1 (2026-12) | Statistics-oriented. |
 | [TDAstats](https://cran.r-project.org/package=TDAstats) | R (C++ core) | R | Rips PH via Ripser; plotting; hypothesis tests | GPL-3.0 | 0.4.2 (2026-02) | Lightweight R pipeline. |
@@ -49,6 +53,7 @@ A catalogue of libraries and tools for computational topology.
 - [Computing persistent homology](../course/computing-persistence.md): the algorithms these libraries implement.
 - [Complexes from data](../course/complexes-from-data.md): which complex to build for your data.
 - [Vectorizations and machine learning](../course/vectorizations-and-ml.md): turning diagrams into features.
+- [Multiparameter persistence](../course/multiparameter-persistence.md) and [Vines and vineyards](../course/vineyards.md): beyond a single filtration.
 
 ## Further reading
 
