@@ -95,6 +95,7 @@ When you read the tables below, try to identify these stages in each row.
 | Classification with topological features | [Vectorizations](vectorizations-and-ml.md) (images, landscapes, PersLay) | Stable features complement standard ones, especially for graphs, shapes and point clouds. |
 | Topology-preserving representation learning | Topological autoencoders | The latent space keeps the loops and clusters of the input. |
 | Understanding trained networks | Persistence of activations and weights | It tracks how networks simplify the topology of the data layer by layer. |
+| Interpreting the layers of an MLP (Paluzo-Hidalgo, 2025) | Simplicial towers of nerve complexes across layers ([Mapper extensions](mapper.md#extensions-from-one-mapper-to-a-tower)) | Layer and MLP persistence identify redundant layers and critical topological transitions. |
 | Learning on higher-order structures | Topological deep learning | Message passing on simplicial and cell complexes rather than graphs. |
 
 ### Astronomy and cosmology
@@ -167,5 +168,6 @@ The periodic signal produces one prominent $H_1$ class (a loop in the embedding)
 - C. Giusti, E. Pastalkova, C. Curto, V. Itskov, "Clique topology reveals intrinsic geometric structure in neural correlations", *PNAS* 112(44), 2015.
 - R. J. Gardner et al., "Toroidal topology of population activity in grid cells", *Nature* 602, 2022.
 - T. Sousbie, "The persistent cosmic web and its filamentary structure I", *MNRAS* 414(1), 2011.
+- E. Paluzo-Hidalgo, "Latent space topology evolution in multilayer perceptrons", arXiv:2506.01569, 2025.
 - R. Rabadán, A. J. Blumberg, *Topological Data Analysis for Genomics and Evolution*, Cambridge University Press, 2019.
 - G. Carlsson, "Topology and data", *Bull. AMS* 46(2), 2009.

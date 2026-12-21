@@ -18,7 +18,8 @@ After working through this page, you should be able to:
 - describe the four inputs and three steps of the Mapper construction;
 - explain why Mapper is a nerve, and how it relates to the Reeb graph;
 - predict the Mapper graph of a simple shape for a given filter function;
-- discuss how the parameters affect the output, and how to guard against artefacts.
+- discuss how the parameters affect the output, and how to guard against artefacts;
+- explain how a tower of covers extends Mapper to all resolutions, and how the same idea is used to follow data through the layers of a neural network.
 
 ## Content
 
@@ -60,6 +61,18 @@ Mapper graphs can change a lot with these parameters. Good practice is to vary t
 
 A famous application found a subgroup of breast cancers with excellent survival, invisible to standard clustering, as a flare in a Mapper graph (Nicolau, Levine, Carlsson, 2011).
 
+### Extensions: from one Mapper to a tower
+
+A Mapper graph is a view of the data at one fixed resolution of the cover. The extensions below replace the single cover by a sequence of covers, which brings Mapper close to [persistent homology](persistent-homology.md).
+
+**Multiscale Mapper** (Dey, Mémoli, Wang). Take a **tower of covers** $\mathcal{U}_1 \to \mathcal{U}_2 \to \dots$ of the filter range, in which each cover is coarser than the previous one and each set is assigned to a set of the next cover that contains it. Pulling every cover back to the data and taking nerves gives a **tower of simplicial complexes** connected by [simplicial maps](simplicial-complexes.md#simplicial-maps),
+
+$$N(f^{\ast}\mathcal{U}_1) \to N(f^{\ast}\mathcal{U}_2) \to \dots$$
+
+These maps are not inclusions, so the tower is not a filtration in the sense of the [Filtrations](filtrations.md) page. Homology still gives a persistence module, and so a persistence diagram, which summarises the Mapper construction across all resolutions at once. The authors study the stability of this structure and give practical algorithms for it. The benefit is the same as in persistent homology: the resolution no longer has to be chosen.
+
+**Latent space topology evolution in multilayer perceptrons** (Paluzo-Hidalgo). The same idea is applied along the layers of a neural network. The paper builds a simplicial tower, with nerve complexes connected by simplicial maps, that captures how the topology of the data changes from one layer of an MLP to the next. This allows a **bi-persistence** analysis: *layer persistence* tracks topological features inside one layer across scales, and *MLP persistence* tracks how these features are transformed through the network. The paper proves stability theorems for these descriptors, relates linear separability in a latent space to disconnected components of the nerve complexes, gives a combinatorial algorithm for MLP persistence, and proposes trajectory-based visualisations of how data flows through the network. In experiments on synthetic and medical data it is used to identify redundant layers and critical topological transitions.
+
 ### Common pitfalls
 
 - Reading too much into one graph. A branch or loop that appears for a single choice of parameters may be an artefact of the cover.
@@ -100,6 +113,7 @@ Open `circle_mapper.html` in a browser for an interactive view. Each interval of
 - Mapper = cover the filter values, pull the cover back to the data, cluster, take the nerve.
 - It is a discrete approximation of the Reeb graph of the filter function.
 - It is an exploratory tool: vary the parameters and trust only what persists across them.
+- Replacing one cover by a tower of covers gives a tower of complexes and a persistence diagram: Mapper at all resolutions, or across all layers of a network.
 
 ## Exercises
 
@@ -114,11 +128,15 @@ Open `circle_mapper.html` in a browser for an interactive view. Each interval of
 - [Applications](applications.md): Mapper in biology and medicine.
 - [Software catalogue](../software/README.md): KeplerMapper, giotto-tda and GUDHI implement Mapper.
 - [Persistent homology](persistent-homology.md): a complementary way to summarize shape.
+- [Multiparameter persistence](multiparameter-persistence.md): the setting of the bi-persistence analysis of neural networks.
 
 ## References
 
 - G. Singh, F. Mémoli, G. Carlsson, "Topological methods for the analysis of high dimensional data sets and 3D object recognition", *SPBG*, 2007.
 - M. Nicolau, A. J. Levine, G. Carlsson, "Topology based data analysis identifies a subgroup of breast cancers with a unique mutational profile and excellent survival", *PNAS* 108(17), 2011.
 - P. Y. Lum et al., "Extracting insights from the shape of complex data using topology", *Scientific Reports* 3, 2013.
+- T. K. Dey, F. Mémoli, Y. Wang, "Multiscale Mapper: a framework for topological summarization of data and maps", *SODA*, 2016. [arXiv:1504.03763](https://arxiv.org/abs/1504.03763).
+- T. K. Dey, F. Mémoli, Y. Wang, "Topological analysis of nerves, Reeb spaces, Mappers, and multiscale Mappers", *SoCG*, 2017. [arXiv:1703.07387](https://arxiv.org/abs/1703.07387).
+- E. Paluzo-Hidalgo, "Latent space topology evolution in multilayer perceptrons", [arXiv:2506.01569](https://arxiv.org/abs/2506.01569), 2025.
 - M. Carrière, S. Oudot, "Structure and stability of the one-dimensional Mapper", *Found. Comput. Math.* 18, 2018.
 - T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022. Chapter 9.
