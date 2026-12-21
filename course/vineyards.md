@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Persistent homology](persistent-homology.md), [Computing persistent homology](computing-persistence.md), [Stability and distances between diagrams](stability-and-distances.md)  
 > **Level:** intermediate  
+> **Area:** frontier  
 > **Status:** draft
 
 ## Summary

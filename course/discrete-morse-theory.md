@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Simplicial homology over a field](simplicial-homology.md)  
 > **Level:** intermediate  
+> **Area:** data  
 > **Status:** draft
 
 ## Summary

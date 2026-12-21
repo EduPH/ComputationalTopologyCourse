@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md), [Stability and distances between diagrams](stability-and-distances.md)  
 > **Level:** intermediate  
+> **Area:** learning  
 > **Status:** draft
 
 ## Summary

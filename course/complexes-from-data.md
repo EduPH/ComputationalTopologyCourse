@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Simplicial complexes](simplicial-complexes.md), [Filtrations](filtrations.md)  
 > **Level:** introductory  
+> **Area:** data  
 > **Status:** draft
 
 ## Summary

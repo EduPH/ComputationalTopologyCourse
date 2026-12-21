@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Page A](../course/page-a.md), [Page B](../course/page-b.md)
 > **Level:** introductory | intermediate | advanced
+> **Area:** foundations | persistence | data | learning | frontier
 > **Status:** stub | draft | complete
 
 ## Summary

@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md)  
 > **Level:** intermediate  
+> **Area:** persistence  
 > **Status:** draft
 
 ## Summary

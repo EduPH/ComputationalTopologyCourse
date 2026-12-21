@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Persistent homology](persistent-homology.md), [Filtrations](filtrations.md)  
 > **Level:** advanced  
+> **Area:** frontier  
 > **Status:** draft
 
 ## Summary

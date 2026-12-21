@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational Topology: course map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="graph"></div>
+<div id="labels"></div>
+
+<header id="topbar">
+  <h1>Computational Topology <span>course map</span></h1>
+  <input id="search" type="search" placeholder="Search topics and papers…" autocomplete="off">
+  <ul id="search-results"></ul>
+</header>
+
+<aside id="sidebar">
+  <section>
+    <h2>Areas</h2>
+    <ul id="legend"></ul>
+  </section>
+  <section>
+    <h2>Reading paths</h2>
+    <ul id="paths"></ul>
+  </section>
+  <section>
+    <h2>Layers</h2>
+    <label><input type="checkbox" id="toggle-related" checked> Related-page links</label>
+    <label><input type="checkbox" id="toggle-papers"> Weekly papers</label>
+    <label><input type="checkbox" id="toggle-labels" checked> Labels</label>
+  </section>
+  <p class="hint">Drag to rotate · scroll to zoom · click a topic to focus</p>
+</aside>
+
+<aside id="details" hidden>
+  <button id="close-details" aria-label="Close">×</button>
+  <p id="d-kind"></p>
+  <h2 id="d-title"></h2>
+  <p id="d-meta"></p>
+  <p id="d-summary"></p>
+  <div id="d-prereqs"></div>
+  <div id="d-next"></div>
+  <a id="d-open" target="_blank" rel="noopener">Open page ↗</a>
+</aside>
+
+<div id="status">Loading the course…</div>
+
+<script src="vendor/3d-force-graph.min.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

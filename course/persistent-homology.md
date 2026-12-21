@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Filtrations](filtrations.md), [Simplicial homology over a field](simplicial-homology.md)  
 > **Level:** introductory  
+> **Area:** persistence  
 > **Status:** draft
 
 ## Summary

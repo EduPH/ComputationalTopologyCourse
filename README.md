@@ -13,6 +13,7 @@ There is no fixed syllabus or timeline. Every page is self-contained, lists its 
 | **Learn** the ideas from the ground up | [Course](course/README.md) |
 | **Use** TDA software in my own work | [Software](software/README.md) |
 | **Follow** recent papers and trends | [Literature](literature/README.md) |
+| **Explore** everything as an interactive 3D map | [Course map](map/README.md) (live on GitHub Pages once enabled) |
 
 ## Prerequisites
 
@@ -30,6 +31,7 @@ Anything beyond that is introduced on the page that needs it.
 course/       Topic pages (concepts, examples, exercises)
 software/     Catalogue of TDA libraries and tools
 literature/   Regular updates on new papers and trends
+map/          Interactive 3D map of the course, built from these files
 _templates/   Templates used to write new pages
 ```
 

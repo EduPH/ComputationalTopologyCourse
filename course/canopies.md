@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Vines and vineyards](vineyards.md)  
 > **Level:** advanced  
+> **Area:** frontier  
 > **Status:** draft
 
 ## Summary

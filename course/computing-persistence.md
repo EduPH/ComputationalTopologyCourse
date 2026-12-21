@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Persistent homology](persistent-homology.md)  
 > **Level:** intermediate  
+> **Area:** persistence  
 > **Status:** draft
 
 ## Summary

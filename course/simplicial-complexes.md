@@ -2,6 +2,7 @@
 
 > **Prerequisites:** none beyond the [general prerequisites](../README.md#prerequisites)  
 > **Level:** introductory  
+> **Area:** foundations  
 > **Status:** draft
 
 ## Summary

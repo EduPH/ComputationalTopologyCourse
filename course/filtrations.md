@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Simplicial complexes](simplicial-complexes.md), [Simplicial homology over a field](simplicial-homology.md)  
 > **Level:** introductory  
+> **Area:** foundations  
 > **Status:** draft
 
 ## Summary

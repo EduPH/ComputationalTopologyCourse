@@ -2,6 +2,7 @@
 
 > **Prerequisites:** [Simplicial complexes](simplicial-complexes.md)  
 > **Level:** introductory  
+> **Area:** foundations  
 > **Status:** draft
 
 ## Summary
