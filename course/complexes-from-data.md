@@ -30,7 +30,7 @@ The Rips complex is the **clique complex** of the graph of short edges, so it is
 
 The two complexes are interleaved:
 
-$$\check{C}(X, r) \subseteq \mathrm{Rips}(X, r) \subseteq \check{C}(X, \sqrt{2}\thinspace r) \quad \text{in } \mathbb{R}^d,$$
+$$\check{C}(X, r) \subseteq \mathrm{Rips}(X, r) \subseteq \check{C}(X, \sqrt{2}\ r) \quad \text{in } \mathbb{R}^d,$$
 
 and $\mathrm{Rips}(X, r) \subseteq \check{C}(X, 2r)$ in any metric space. So the Rips filtration approximates the Čech filtration up to a constant factor in scale. Rips complexes can have homology that the union of balls does not have at the same scale, but only at short-lived scales.
 

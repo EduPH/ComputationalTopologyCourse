@@ -43,7 +43,7 @@ So we need **incomplete but computable invariants** that are stable and informat
 ### Invariants
 
 - **Hilbert function:** $u \mapsto \dim V_u$. Simple, but it ignores the maps.
-- **Rank invariant:** $(u \le v) \mapsto \operatorname{rank}(V_u \to V_v)$. It is complete for one parameter, but not for several.
+- **Rank invariant:** $(u \le v) \mapsto \mathrm{rank}(V_u \to V_v)$. It is complete for one parameter, but not for several.
 - **Fibered barcode:** restrict the module to each line of positive slope in $\mathbb{R}^n$. This gives a 1-parameter module, which has a barcode. The collection of these barcodes is equivalent to the rank invariant. RIVET visualizes it interactively.
 - **Signed barcodes:** write the rank invariant (or the Hilbert function) as a signed sum of rectangles or hooks (Botnan, Oppermann, Oudot). This gives a barcode-like object with positive and negative bars.
 - **Minimal presentations:** a finite description by generators and relations. It is the starting point for most computations, and it is much smaller than the original bifiltration.

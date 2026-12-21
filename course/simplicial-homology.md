@@ -33,7 +33,7 @@ $$\partial_2 [a,b,c] = [b,c] + [a,c] + [a,b], \qquad \partial_1 [a,b] = b + a.$$
 ### Cycles, boundaries and homology
 
 - **$k$-cycles** $Z_k = \ker \partial_k$: chains with no boundary, such as closed loops of edges.
-- **$k$-boundaries** $B_k = \operatorname{im} \partial_{k+1}$: chains that bound something one dimension up.
+- **$k$-boundaries** $B_k = \mathrm{im} \partial_{k+1}$: chains that bound something one dimension up.
 
 Because $\partial \circ \partial = 0$, every boundary is a cycle: $B_k \subseteq Z_k$.
 
@@ -45,11 +45,11 @@ The intuition is that a cycle which is not a boundary encloses a genuine hole. T
 
 Write $\partial_k$ as a 0/1 matrix $D_k$ with one row per $(k-1)$-simplex and one column per $k$-simplex. With $n_k$ the number of $k$-simplices, rank–nullity gives
 
-$$\beta_k = \dim Z_k - \dim B_k = \big(n_k - \operatorname{rank} D_k\big) - \operatorname{rank} D_{k+1}.$$
+$$\beta_k = \dim Z_k - \dim B_k = \big(n_k - \mathrm{rank} D_k\big) - \mathrm{rank} D_{k+1}.$$
 
 Ranks are computed by Gaussian elimination over $\mathbb{F}_2$.
 
-| Complex | $n_0, n_1, n_2$ | $\operatorname{rank} D_1, D_2$ | $\beta_0, \beta_1, \beta_2$ |
+| Complex | $n_0, n_1, n_2$ | $\mathrm{rank} D_1, D_2$ | $\beta_0, \beta_1, \beta_2$ |
 |---|---|---|---|
 | Hollow triangle | 3, 3, 0 | 2, 0 | 1, 1, 0 |
 | Filled triangle | 3, 3, 1 | 2, 1 | 1, 0, 0 |

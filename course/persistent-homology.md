@@ -34,7 +34,7 @@ The rule that, when two classes merge, the *younger* one dies is called the **el
 
 The **persistent homology groups** are the images
 
-$$H_k^{a,b} = \operatorname{im}\big(H_k(K_a) \to H_k(K_b)\big),$$
+$$H_k^{a,b} = \mathrm{im}\big(H_k(K_a) \to H_k(K_b)\big),$$
 
 and $\beta_k^{a,b} = \dim H_k^{a,b}$ are the **persistent Betti numbers**. They count the classes that exist at time $a$ and are still alive at time $b$.
 

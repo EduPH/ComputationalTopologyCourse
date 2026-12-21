@@ -20,7 +20,7 @@ Because faces come first, $D$ is strictly upper triangular. It contains the boun
 
 ### Standard column reduction
 
-For a column $j$, let $\operatorname{low}(j)$ be the row index of its lowest 1, or undefined if the column is zero.
+For a column $j$, let $\mathrm{low}(j)$ be the row index of its lowest 1, or undefined if the column is zero.
 
 ```
 for j = 1, ..., n:
@@ -33,7 +33,7 @@ The result is a matrix $R = DV$, where $V$ is upper triangular and invertible. $
 ### Reading off the pairs
 
 > **Pairing lemma.** After reduction:
-> - If $\operatorname{low}(j) = i$, then $\sigma_i$ creates a class and $\sigma_j$ destroys it. This gives a bar $[f(\sigma_i), f(\sigma_j))$ in dimension $\dim \sigma_i$.
+> - If $\mathrm{low}(j) = i$, then $\sigma_i$ creates a class and $\sigma_j$ destroys it. This gives a bar $[f(\sigma_i), f(\sigma_j))$ in dimension $\dim \sigma_i$.
 > - If column $j$ is zero and $j$ is not the low of any column, then $\sigma_j$ creates an **essential** class: a bar $[f(\sigma_j), \infty)$.
 
 The pairing does not depend on which column operations were used, as long as they only add earlier columns to later ones. Pairs with $f(\sigma_i) = f(\sigma_j)$ are bars of length zero and are usually not reported.
@@ -48,7 +48,7 @@ The real bottleneck is usually $n$ itself. A Vietoris–Rips complex on $N$ poin
 
 | Technique | Idea | Used in |
 |---|---|---|
-| **Clearing (twist)** | If $\operatorname{low}(j) = i$, column $i$ will reduce to zero. Process dimensions from the top down and set it to zero without reducing it. | PHAT, Ripser, GUDHI |
+| **Clearing (twist)** | If $\mathrm{low}(j) = i$, column $i$ will reduce to zero. Process dimensions from the top down and set it to zero without reducing it. | PHAT, Ripser, GUDHI |
 | **Cohomology** | Reduce the coboundary matrix instead. Same barcode, but much less work for Rips filtrations, especially combined with clearing. | Ripser, Dionysus |
 | **Implicit matrices** | Never store $D$; generate columns on the fly from the distance matrix. | Ripser |
 | **Apparent and emergent pairs** | Detect many pairs directly from the filtration order, without any column operations. | Ripser |
@@ -113,7 +113,7 @@ print("H1:", [p for p in ours if p[0] == 1 and p[2] - p[1] > 0.1])
 ## Exercises
 
 1. Write the boundary matrix of the filtration $a, b, c, ab, bc, ac, abc$ and reduce it by hand. Which pairs do you get? Which simplex creates the essential $H_0$ class?
-2. Prove that if $\operatorname{low}(j) = i$ in the reduced matrix, then column $i$ of $R$ is zero.
+2. Prove that if $\mathrm{low}(j) = i$ in the reduced matrix, then column $i$ of $R$ is zero.
 3. Explain why clearing gives the most savings when dimensions are processed from the highest down.
 4. *(Coding)* Time the implementation above against ripser.py for increasing numbers of points. Where does the naive version stop being practical?
 5. *(Coding)* Modify the code to also keep track of $V$, and output a representative cycle for the longest $H_1$ bar.

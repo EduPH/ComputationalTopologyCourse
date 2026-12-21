@@ -38,7 +38,7 @@ Essential points (with death $= \infty$) can only be matched to each other, so t
 In words: if you perturb a function by at most $\varepsilon$ everywhere, every point of its diagram moves by at most $\varepsilon$, or is a point of persistence at most $2\varepsilon$ that appears or disappears at the diagonal. Features with persistence greater than $2\varepsilon$ cannot be destroyed by noise of size $\varepsilon$.
 
 > **Theorem (Rips stability, Chazal et al., 2009).** For finite metric spaces $X$ and $Y$,
-> $$d_B\big(\mathrm{Dgm}_k(\mathrm{Rips}(X)), \mathrm{Dgm}_k(\mathrm{Rips}(Y))\big) \le 2\thinspace d_{GH}(X, Y),$$
+> $$d_B\big(\mathrm{Dgm}_k(\mathrm{Rips}(X)), \mathrm{Dgm}_k(\mathrm{Rips}(Y))\big) \le 2\ d_{GH}(X, Y),$$
 > where $d_{GH}$ is the Gromov–Hausdorff distance. In particular, if $Y$ is $X$ with each point moved by at most $\varepsilon$, the diagrams are within $2\varepsilon$. (With the convention that Rips filtration values are edge lengths.)
 
 For Wasserstein distances, stability holds under extra assumptions, for example with cellular $p$-Wasserstein stability (Skraba and Turner).
