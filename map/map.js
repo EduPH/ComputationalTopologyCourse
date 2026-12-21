@@ -35,7 +35,8 @@
     return DEFAULT_REPO;
   }
   const REPO = repoInfo();
-  const pageUrl = (path) => `https://github.com/${REPO}/blob/${BRANCH}/${path}`;
+  // topic pages open in the site's reading view (../index.html)
+  const pageUrl = (path) => `../?p=${path}`;
   const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
 
   // Fetch a repository file: first next to this page, then from GitHub.

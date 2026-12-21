@@ -4,7 +4,7 @@ A living, wiki-style introduction to **computational topology** and **applied al
 
 > **About this repository.** The content was generated with AI assistance. It will be checked and updated manually, little by little, so please read it critically and [report anything that looks wrong](../../issues/new/choose). The goal is a living repository that grows with the needs of the community and is useful to anyone interested in the field.
 
-🌐 **Website:** <https://eduph.github.io/ComputationalTopologyCourse/>. Explore the course as an [interactive 3D map](https://eduph.github.io/ComputationalTopologyCourse/map/).
+🌐 **Read it on the website:** <https://eduph.github.io/ComputationalTopologyCourse/>. The site shows these same pages in a clean reading layout, with rendered math, light and dark mode and navigation, and includes an [interactive 3D map](https://eduph.github.io/ComputationalTopologyCourse/map/) of the course.
 
 There is no fixed syllabus or timeline. Every page is self-contained, lists its prerequisites, and links to related pages, so you can enter wherever your interest takes you.
 
@@ -12,9 +12,9 @@ There is no fixed syllabus or timeline. Every page is self-contained, lists its 
 
 | I want to… | Go to |
 |---|---|
-| **Learn** the ideas from the ground up | [Course](course/README.md) |
-| **Use** TDA software in my own work | [Software](software/README.md) |
-| **Follow** recent papers and trends | [Literature](literature/README.md) |
+| **Learn** the ideas from the ground up | [Course](https://eduph.github.io/ComputationalTopologyCourse/?p=course/README.md) |
+| **Use** TDA software in my own work | [Software](https://eduph.github.io/ComputationalTopologyCourse/?p=software/README.md) |
+| **Follow** recent papers and trends | [Literature](https://eduph.github.io/ComputationalTopologyCourse/?p=literature/README.md) |
 | **Explore** everything as an interactive 3D map | [Course map](https://eduph.github.io/ComputationalTopologyCourse/map/) ([how it works](map/README.md)) |
 
 ## Prerequisites
@@ -34,6 +34,7 @@ course/       Topic pages (concepts, examples, exercises)
 software/     Catalogue of TDA libraries and tools
 literature/   Regular updates on new papers and trends
 map/          Interactive 3D map of the course, built from these files
+site/         Reading view of the website (styles and scripts); index.html loads it
 _templates/   Templates used to write new pages
 ```
 
