@@ -10,7 +10,7 @@ To use topology on a point cloud, we connect nearby points into a complex at eac
 
 ## Content
 
-Throughout, $X = \{x_1, \dots, x_N\}$ is a finite set of points in a metric space, and $B(x, r)$ is the closed ball of radius $r$.
+Throughout, $X = \lbrace x_1, \dots, x_N\rbrace$ is a finite set of points in a metric space, and $B(x, r)$ is the closed ball of radius $r$.
 
 ### The idea: thicken the points
 
@@ -18,7 +18,7 @@ The union of balls $X_r = \bigcup_i B(x_i, r)$ is a good approximation of the sh
 
 ### Čech complex
 
-> **Definition.** The **Čech complex** $\check{C}(X, r)$ is the [nerve](simplicial-complexes.md#the-nerve-of-a-cover) of the balls $\{B(x_i, r)\}$. A set $\sigma \subseteq X$ is a simplex if $\bigcap_{x \in \sigma} B(x, r) \neq \emptyset$.
+> **Definition.** The **Čech complex** $\check{C}(X, r)$ is the [nerve](simplicial-complexes.md#the-nerve-of-a-cover) of the balls $\lbrace B(x_i, r)\rbrace$. A set $\sigma \subseteq X$ is a simplex if $\bigcap_{x \in \sigma} B(x, r) \neq \emptyset$.
 
 In Euclidean space, balls are convex, so the **Nerve Lemma** gives $\check{C}(X, r) \simeq X_r$. The Čech complex is exactly right topologically. However, testing whether many balls intersect is expensive (a minimum enclosing ball problem), and the complex is large.
 
@@ -30,7 +30,7 @@ The Rips complex is the **clique complex** of the graph of short edges, so it is
 
 The two complexes are interleaved:
 
-$$\check{C}(X, r) \subseteq \mathrm{Rips}(X, r) \subseteq \check{C}(X, \sqrt{2}\, r) \quad \text{in } \mathbb{R}^d,$$
+$$\check{C}(X, r) \subseteq \mathrm{Rips}(X, r) \subseteq \check{C}(X, \sqrt{2}\thinspace r) \quad \text{in } \mathbb{R}^d,$$
 
 and $\mathrm{Rips}(X, r) \subseteq \check{C}(X, 2r)$ in any metric space. So the Rips filtration approximates the Čech filtration up to a constant factor in scale. Rips complexes can have homology that the union of balls does not have at the same scale, but only at short-lived scales.
 

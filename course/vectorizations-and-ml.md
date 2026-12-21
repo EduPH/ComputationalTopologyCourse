@@ -13,7 +13,7 @@ Persistence diagrams are multisets of points, not vectors. You cannot average th
 ### Why diagrams need help
 
 The space of persistence diagrams with the bottleneck or Wasserstein distance is a metric space, but it is not a vector space. Means are not unique (Fréchet means exist but are hard to compute), and most machine learning methods need vectors or a kernel. The goal is a map $\Phi$ from diagrams to a vector space that is:
-- **stable**: $\|\Phi(D_1) - \Phi(D_2)\| \le C \cdot d(D_1, D_2)$;
+- **stable**: $\Vert\Phi(D_1) - \Phi(D_2)\Vert \le C \cdot d(D_1, D_2)$;
 - **informative**: it keeps enough information to tell different diagrams apart;
 - **cheap** to compute.
 
@@ -30,7 +30,7 @@ These are often surprisingly competitive, and they make good baselines.
 
 For each point $(b, d)$, take the tent function $\Lambda_{(b,d)}(t) = \max\big(0, \min(t - b, d - t)\big)$. The **$k$-th landscape function** is
 
-$$\lambda_k(t) = k\text{-th largest value of } \{\Lambda_{(b_i, d_i)}(t)\}_i.$$
+$$\lambda_k(t) = k\text{-th largest value of } \lbrace\Lambda_{(b_i, d_i)}(t)\rbrace_i.$$
 
 The landscape $(\lambda_1, \lambda_2, \dots)$ lives in a Banach space of functions, so it can be averaged, and the law of large numbers and the central limit theorem apply (Bubenik). Landscapes are 1-Lipschitz with respect to the bottleneck distance in the sup norm. In practice they are sampled on a grid to get a vector.
 
@@ -102,7 +102,7 @@ Both vectorizations separate the classes easily, because the circle has one prom
 
 ## Exercises
 
-1. Compute and sketch the persistence landscape $\lambda_1, \lambda_2$ of the diagram $\{(0, 4), (1, 3), (2, 6)\}$.
+1. Compute and sketch the persistence landscape $\lambda_1, \lambda_2$ of the diagram $\lbrace(0, 4), (1, 3), (2, 6)\rbrace$.
 2. Show that $\lambda_1$ is 1-Lipschitz in $t$.
 3. Why does the persistence image use a weight that vanishes on the diagonal? What would happen with $w \equiv 1$?
 4. Explain why averaging diagrams pointwise does not make sense, but averaging landscapes does.

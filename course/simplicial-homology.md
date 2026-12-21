@@ -10,7 +10,7 @@ Homology turns a shape into a sequence of vector spaces $H_0, H_1, H_2, \dots$ T
 
 ## Content
 
-We work over the field $\mathbb{F}_2 = \mathbb{Z}/2 = \{0, 1\}$, where $1 + 1 = 0$. This choice removes all sign bookkeeping. Most software uses $\mathbb{F}_2$ (or another small prime field) by default.
+We work over the field $\mathbb{F}_2 = \mathbb{Z}/2 = \lbrace0, 1\rbrace$, where $1 + 1 = 0$. This choice removes all sign bookkeeping. Most software uses $\mathbb{F}_2$ (or another small prime field) by default.
 
 ### Chains
 

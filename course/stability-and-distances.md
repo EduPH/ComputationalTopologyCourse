@@ -17,14 +17,14 @@ To compare two diagrams $D_1$ and $D_2$, we pair up their points. Recall that ea
 ### Bottleneck distance
 
 > **Definition.** The **bottleneck distance** is
-> $$d_B(D_1, D_2) = \inf_{\gamma} \ \sup_{p \in D_1} \| p - \gamma(p) \|_\infty.$$
+> $$d_B(D_1, D_2) = \inf_{\gamma} \ \sup_{p \in D_1} \Vert p - \gamma(p) \Vert_\infty.$$
 
 It is the cost of the worst-matched pair in the best matching. It only sees the largest discrepancy, so it ignores the many small points near the diagonal.
 
 ### Wasserstein distances
 
 > **Definition.** For $1 \le q < \infty$, the **$q$-Wasserstein distance** is
-> $$W_q(D_1, D_2) = \Big( \inf_{\gamma} \sum_{p \in D_1} \| p - \gamma(p) \|_\infty^q \Big)^{1/q}.$$
+> $$W_q(D_1, D_2) = \Big( \inf_{\gamma} \sum_{p \in D_1} \Vert p - \gamma(p) \Vert_\infty^q \Big)^{1/q}.$$
 
 Wasserstein distances add up all discrepancies. They are more sensitive to many small differences, and they are the natural choice for statistics on diagrams. As $q \to \infty$, $W_q \to d_B$. Some authors use the Euclidean norm instead of $\ell^\infty$ inside; always check the convention.
 
@@ -33,12 +33,12 @@ Essential points (with death $= \infty$) can only be matched to each other, so t
 ### The stability theorem
 
 > **Theorem (Cohen-Steiner, Edelsbrunner, Harer, 2007).** Let $X$ be a triangulable space and let $f, g : X \to \mathbb{R}$ be tame continuous functions. Then, for every $k$,
-> $$d_B\big(\mathrm{Dgm}_k(f), \mathrm{Dgm}_k(g)\big) \le \| f - g \|_\infty.$$
+> $$d_B\big(\mathrm{Dgm}_k(f), \mathrm{Dgm}_k(g)\big) \le \Vert f - g \Vert_\infty.$$
 
 In words: if you perturb a function by at most $\varepsilon$ everywhere, every point of its diagram moves by at most $\varepsilon$, or is a point of persistence at most $2\varepsilon$ that appears or disappears at the diagonal. Features with persistence greater than $2\varepsilon$ cannot be destroyed by noise of size $\varepsilon$.
 
 > **Theorem (Rips stability, Chazal et al., 2009).** For finite metric spaces $X$ and $Y$,
-> $$d_B\big(\mathrm{Dgm}_k(\mathrm{Rips}(X)), \mathrm{Dgm}_k(\mathrm{Rips}(Y))\big) \le 2\, d_{GH}(X, Y),$$
+> $$d_B\big(\mathrm{Dgm}_k(\mathrm{Rips}(X)), \mathrm{Dgm}_k(\mathrm{Rips}(Y))\big) \le 2\thinspace d_{GH}(X, Y),$$
 > where $d_{GH}$ is the Gromov–Hausdorff distance. In particular, if $Y$ is $X$ with each point moved by at most $\varepsilon$, the diagrams are within $2\varepsilon$. (With the convention that Rips filtration values are edge lengths.)
 
 For Wasserstein distances, stability holds under extra assumptions, for example with cellular $p$-Wasserstein stability (Skraba and Turner).
@@ -83,7 +83,7 @@ The bottleneck distance stays below a small multiple of `eps`, as the Rips stabi
 
 ## Exercises
 
-1. Compute $d_B$ between $D_1 = \{(0, 4)\}$ and $D_2 = \{(0, 3), (1, 1.5)\}$ by hand. Then compute $W_1$.
+1. Compute $d_B$ between $D_1 = \lbrace(0, 4)\rbrace$ and $D_2 = \lbrace(0, 3), (1, 1.5)\rbrace$ by hand. Then compute $W_1$.
 2. Show that $d_B$ satisfies the triangle inequality.
 3. Give two different point clouds with the same persistence diagrams. Is $d_B$ a metric on point clouds?
 4. Use the stability theorem to explain why points with persistence below $2\varepsilon$ cannot be trusted when the data has noise of size $\varepsilon$.

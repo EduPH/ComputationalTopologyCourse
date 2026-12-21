@@ -31,7 +31,7 @@ For computation we usually forget the geometry and keep only the combinatorics.
 
 An element $\sigma \in K$ with $|\sigma| = k+1$ is a $k$-simplex. The **dimension** of $K$ is the largest dimension of its simplices.
 
-*Example.* The hollow triangle is $K = \{\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\}\}$. Adding $\{a,b,c\}$ fills it in.
+*Example.* The hollow triangle is $K = \lbrace\lbrace a\rbrace,\lbrace b\rbrace,\lbrace c\rbrace,\lbrace a,b\rbrace,\lbrace a,c\rbrace,\lbrace b,c\rbrace\rbrace$. Adding $\lbrace a,b,c\rbrace$ fills it in.
 
 Closure under subsets is the only rule. It guarantees that whenever a triangle is present, so are its edges and vertices. This is what makes the boundary operator in [homology](simplicial-homology.md) well defined.
 
@@ -51,7 +51,7 @@ Every abstract complex can be drawn as a topological space $|K|$, its **geometri
 - **Star** of a simplex $\sigma$: all simplices that contain $\sigma$. It is usually not a subcomplex.
 - **Closed star:** the smallest subcomplex containing the star.
 - **Link** of $\sigma$: the simplices $\tau$ of the closed star with $\tau \cap \sigma = \emptyset$. For a vertex on a triangulated surface, the link is a circle.
-- **Euler characteristic:** $\chi(K) = \sum_k (-1)^k \, \#\{k\text{-simplices}\}$. It is a topological invariant; for the 2-sphere $\chi = 4 - 6 + 4 = 2$.
+- **Euler characteristic:** $\chi(K) = \sum_k (-1)^k n_k$, where $n_k$ is the number of $k$-simplices. It is a topological invariant; for the 2-sphere $\chi = 4 - 6 + 4 = 2$.
 
 ### Simplicial maps
 
@@ -61,7 +61,7 @@ A **simplicial map** $f: K \to L$ sends vertices to vertices so that every simpl
 
 Data rarely comes as a complex, so we need ways to build one. The most important is the nerve.
 
-> **Definition.** Let $\mathcal{U} = \{U_i\}_{i \in I}$ be a collection of sets. The **nerve** $N(\mathcal{U})$ is the simplicial complex with vertex set $I$, where $\{i_0, \dots, i_k\}$ is a simplex whenever $U_{i_0} \cap \dots \cap U_{i_k} \neq \emptyset$.
+> **Definition.** Let $\mathcal{U} = \lbrace U_i\rbrace_{i \in I}$ be a collection of sets. The **nerve** $N(\mathcal{U})$ is the simplicial complex with vertex set $I$, where $\lbrace i_0, \dots, i_k\rbrace$ is a simplex whenever $U_{i_0} \cap \dots \cap U_{i_k} \neq \emptyset$.
 
 > **Nerve Lemma.** If every non-empty intersection of sets in $\mathcal{U}$ is contractible (for example, if the $U_i$ are closed convex sets in $\mathbb{R}^d$), then $N(\mathcal{U})$ is homotopy equivalent to the union $\bigcup_i U_i$.
 

@@ -17,7 +17,7 @@ A filtration is a nested sequence of complexes that grows over a parameter, such
 
 Equivalently, a filtration is given by a **filtration function** $f: K \to \mathbb{R}$ that is *monotone*: if $\sigma$ is a face of $\tau$, then $f(\sigma) \le f(\tau)$. Each sublevel set
 
-$$K_a = \{\sigma \in K : f(\sigma) \le a\}$$
+$$K_a = \lbrace\sigma \in K : f(\sigma) \le a\rbrace$$
 
 is then a subcomplex, because a simplex never appears before its faces. As $a$ increases, $K_a$ grows, and $f(\sigma)$ is the time at which $\sigma$ enters.
 

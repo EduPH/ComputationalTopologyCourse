@@ -44,7 +44,7 @@ and $\beta_k^{a,b} = \dim H_k^{a,b}$ are the **persistent Betti numbers**. They 
 > $$V \cong \bigoplus_{i} \mathbb{I}[b_i, d_i).$$
 > Here $\mathbb{I}[b, d)$ is the module that is the field $\mathbb{F}$ on $[b, d)$ and $0$ elsewhere, with identity maps inside the interval.
 
-The multiset of intervals $\{[b_i, d_i)\}$ is the **barcode** of the module. Each interval is one topological feature, born at $b_i$ and dying at $d_i$. The theorem says the barcode loses no information: it is a *complete* invariant of the persistence module. It is shown as a barcode or a [persistence diagram](persistence-diagrams-and-barcodes.md).
+The multiset of intervals $\lbrace[b_i, d_i)\rbrace$ is the **barcode** of the module. Each interval is one topological feature, born at $b_i$ and dying at $d_i$. The theorem says the barcode loses no information: it is a *complete* invariant of the persistence module. It is shown as a barcode or a [persistence diagram](persistence-diagrams-and-barcodes.md).
 
 This uniqueness is special to filtrations with *one* parameter. With two or more parameters, no complete discrete invariant exists (see [multiparameter persistence](multiparameter-persistence.md)).
 

@@ -12,11 +12,11 @@ Barcodes and persistence diagrams are the two standard ways to show the output o
 
 ### Barcodes
 
-The **barcode** in degree $k$ is the multiset of intervals $\{[b_i, d_i)\}$ from the [structure theorem](persistent-homology.md#the-structure-theorem). It is drawn as horizontal bars stacked vertically, with the filtration parameter on the horizontal axis. Long bars are robust features; short bars are typically noise. Barcodes are easy to read when there are few features.
+The **barcode** in degree $k$ is the multiset of intervals $\lbrace[b_i, d_i)\rbrace$ from the [structure theorem](persistent-homology.md#the-structure-theorem). It is drawn as horizontal bars stacked vertically, with the filtration parameter on the horizontal axis. Long bars are robust features; short bars are typically noise. Barcodes are easy to read when there are few features.
 
 ### Persistence diagrams
 
-The **persistence diagram** $\mathrm{Dgm}_k$ is the multiset of points $(b_i, d_i)$ in the extended plane $\{(x, y) : x < y \le \infty\}$. Some conventions:
+The **persistence diagram** $\mathrm{Dgm}_k$ is the multiset of points $(b_i, d_i)$ in the extended plane $\lbrace(x, y) : x < y \le \infty\rbrace$. Some conventions:
 
 - All points lie *above* the diagonal $y = x$, since death comes after birth.
 - The **persistence** $d_i - b_i$ is the vertical distance to the diagonal. Points far from the diagonal are prominent features; points near it are noise.
@@ -27,7 +27,7 @@ Diagrams scale better than barcodes when there are many features, and they are t
 
 ### What diagrams tell you
 
-> **Fundamental lemma.** The persistent Betti number $\beta_k^{a,b}$ equals the number of points of $\mathrm{Dgm}_k$ in the quadrant $\{(x, y) : x \le a,\ y > b\}$.
+> **Fundamental lemma.** The persistent Betti number $\beta_k^{a,b}$ equals the number of points of $\mathrm{Dgm}_k$ in the quadrant $\lbrace(x, y) : x \le a,\ y > b\rbrace$.
 
 So a persistence diagram encodes all persistent Betti numbers at once. Some common patterns:
 
@@ -85,7 +85,7 @@ Both panels show the same thing. In the diagram, the circle is the single $H_1$ 
 
 ## Exercises
 
-1. Draw the persistence diagram of the barcode $\{[0, \infty), [0, 1), [0.5, 0.7), [1.2, 3)\}$ and read off $\beta^{0.6, 1.5}$ using the fundamental lemma.
+1. Draw the persistence diagram of the barcode $\lbrace[0, \infty), [0, 1), [0.5, 0.7), [1.2, 3)\rbrace$ and read off $\beta^{0.6, 1.5}$ using the fundamental lemma.
 2. Why must the diagonal be included with infinite multiplicity when comparing diagrams?
 3. Sketch the $H_0$ diagram of a point cloud made of three well-separated clusters.
 4. *(Coding)* Compute the $H_1$ diagram of a noisy circle for increasing noise levels. Track the persistence of the main point and of the largest noise point. At what noise level can they no longer be told apart?

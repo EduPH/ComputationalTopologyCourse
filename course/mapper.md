@@ -15,7 +15,7 @@ Mapper builds a small graph that summarizes the shape of a high-dimensional data
 Mapper takes four inputs:
 1. a dataset $X$, with a distance or a feature representation;
 2. a **filter function** $f : X \to \mathbb{R}^m$, usually with $m = 1$ or $2$;
-3. a **cover** $\mathcal{U} = \{U_1, \dots, U_n\}$ of the image $f(X)$ by overlapping sets (for example, overlapping intervals);
+3. a **cover** $\mathcal{U} = \lbrace U_1, \dots, U_n\rbrace$ of the image $f(X)$ by overlapping sets (for example, overlapping intervals);
 4. a **clustering algorithm**.
 
 Then:

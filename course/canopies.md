@@ -12,7 +12,7 @@
 
 ### Fibered filtrations
 
-> **Definition.** A **fibered filtration function** is a family $\{f_p : K \to \mathbb{R}\}_{p \in B}$ of filtrations on a fixed complex $K$, parameterized by a topological space $B$ (the **base space**).
+> **Definition.** A **fibered filtration function** is a family $\lbrace f_p : K \to \mathbb{R}\rbrace_{p \in B}$ of filtrations on a fixed complex $K$, parameterized by a topological space $B$ (the **base space**).
 
 Special cases you have already met:
 - **Vineyards:** $B = [0, 1]$, time.
@@ -22,7 +22,7 @@ Special cases you have already met:
 ### Persistence diagram bundles
 
 > **Definition (Hickok).** The **persistence diagram bundle** is the space
-> $$E = \bigcup_{p \in B} \mathrm{Dgm}(f_p) \times \{p\},$$
+> $$E = \bigcup_{p \in B} \mathrm{Dgm}(f_p) \times \lbrace p\rbrace,$$
 > together with the projection $E \to B$.
 
 Its structure, for a generic fibered filtration on a smooth compact manifold $B$, is as follows:

@@ -34,7 +34,7 @@ Why not just triangulate? You could split every pixel into two triangles, but a 
 
 ### From images to filtered cubical complexes
 
-A grayscale image is a function $f$ on pixels. To study its topology across all intensity thresholds, we build a [filtration](filtrations.md) of cubical complexes, $K_a = \{\text{cells with value} \le a\}$. There are two standard conventions:
+A grayscale image is a function $f$ on pixels. To study its topology across all intensity thresholds, we build a [filtration](filtrations.md) of cubical complexes, $K_a = \lbrace\text{cells with value} \le a\rbrace$. There are two standard conventions:
 
 - **T-construction (top cells):** each pixel is a 2-cube (a 3-cube for voxels) carrying its intensity. A lower-dimensional cell gets the *minimum* value among the pixels that contain it, so it appears as soon as one neighbouring pixel appears. Pixels touching only at a corner are connected.
 - **V-construction (vertices):** each pixel is a vertex carrying its intensity. A higher-dimensional cell gets the *maximum* value of its vertices. Diagonal neighbours are not directly connected.

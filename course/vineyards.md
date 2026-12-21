@@ -20,10 +20,10 @@ Fix a simplicial complex $K$ and let $f_t : K \to \mathbb{R}$, for $t \in [0, 1]
 ### Vineyards
 
 > **Definition.** The **vineyard** of $(f_t)$ is the set
-> $$\bigcup_{t \in [0,1]} \mathrm{Dgm}_k(f_t) \times \{t\} \subset \mathbb{R}^2 \times [0, 1].$$
+> $$\bigcup_{t \in [0,1]} \mathrm{Dgm}_k(f_t) \times \lbrace t\rbrace \subset \mathbb{R}^2 \times [0, 1].$$
 > A **vine** is a continuous curve $t \mapsto (b(t), d(t))$ in the vineyard.
 
-By the [stability theorem](stability-and-distances.md#the-stability-theorem), $d_B(\mathrm{Dgm}(f_s), \mathrm{Dgm}(f_t)) \le \|f_s - f_t\|_\infty$. So the diagrams move continuously, and the vineyard can be decomposed into vines. A vine can start or end on the diagonal, when a feature appears or disappears.
+By the [stability theorem](stability-and-distances.md#the-stability-theorem), $d_B(\mathrm{Dgm}(f_s), \mathrm{Dgm}(f_t)) \le \Vert f_s - f_t\Vert_\infty$. So the diagrams move continuously, and the vineyard can be decomposed into vines. A vine can start or end on the diagonal, when a feature appears or disappears.
 
 ### The transposition algorithm
 
