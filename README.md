@@ -1,0 +1,45 @@
+# Computational Topology: an open, modular course
+
+A living, wiki-style introduction to **computational topology** and **applied algebraic topology** (often called Topological Data Analysis, or TDA).
+
+There is no fixed syllabus or timeline. Every page is self-contained, lists its prerequisites, and links to related pages, so you can enter wherever your interest takes you.
+
+## Start here
+
+| I want to… | Go to |
+|---|---|
+| **Learn** the ideas from the ground up | [Course](course/README.md) |
+| **Use** TDA software in my own work | [Software](software/README.md) |
+| **Follow** recent papers and trends | [Literature](literature/README.md) |
+
+## Prerequisites
+
+We assume:
+
+- **Linear algebra**: vector spaces, matrices, rank, kernels and images.
+- **Basic topology**: topological spaces, continuity, homeomorphism, connectedness.
+- **Python**: enough to run a script or a notebook and install packages.
+
+Anything beyond that is introduced on the page that needs it.
+
+## How this repository is organized
+
+```
+course/       Topic pages (concepts, examples, exercises)
+software/     Catalogue of TDA libraries and tools
+literature/   Regular updates on new papers and trends
+_templates/   Templates used to write new pages
+```
+
+Every course page follows the same template ([`_templates/topic-page.md`](_templates/topic-page.md)): prerequisites, summary, content, examples, related pages and references.
+
+## Give feedback
+
+This project is maintained by its author, but feedback is very welcome. Please [open an issue](../../issues/new/choose) to:
+
+- suggest a new topic or improvement,
+- report a mistake,
+- propose a software tool for the catalogue,
+- point to a paper worth highlighting.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details.

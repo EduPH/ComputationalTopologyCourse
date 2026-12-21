@@ -1,0 +1,20 @@
+name,language,interface,computes,license,latest_release,website,notes
+GUDHI,C++,Python,"PH; Rips, alpha, Čech, witness, cubical complexes; Mapper; bottleneck/Wasserstein; representations",MIT (some modules GPL-3.0),3.13.0 (2026-07),https://gudhi.inria.fr,Most complete general-purpose library.
+Ripser,C++,CLI,"Vietoris–Rips PH, very fast",MIT,not verified,https://github.com/Ripser/ripser,Reference implementation of fast Rips persistence.
+ripser.py,Python (C++ core),Python,"Vietoris–Rips PH, cocycles",MIT,0.7.1 (2026-12),https://ripser.scikit-tda.org,Part of scikit-tda; easiest way to start in Python.
+persim,Python,Python,"Diagram distances, persistence images, landscapes, plotting",MIT,0.4.3 (2026-12),https://persim.scikit-tda.org,Part of scikit-tda.
+KeplerMapper,Python,Python,"Mapper, interactive HTML visualizations",MIT,2.1.0 (2024-07),https://kepler-mapper.scikit-tda.org,Part of scikit-tda.
+giotto-tda,Python (C++ core),Python,"PH, Mapper, vectorizations; scikit-learn API",AGPL-3.0,0.6.2 (2024-05),https://github.com/giotto-ai/giotto-tda,No release since 2024.
+giotto-ph,Python (C++ core),Python,Multicore Vietoris–Rips PH,AGPL-3.0,0.2.4 (2024-05),https://github.com/giotto-ai/giotto-ph,Backend of giotto-tda.
+Dionysus 2,C++,Python,"PH, zigzag, cohomology, vineyards",BSD-3-Clause-LBNL,2.2.3 (2026-06),https://www.mrzv.org/software/dionysus2,Good for less common variants (zigzag).
+Oineus,C++,Python,"PH, parallel reduction, differentiable persistence",BSD,0.9.39 (2026-10),https://github.com/mrzv/oineus,Actively developed.
+PHAT,C++,Python,Boundary matrix reduction algorithms,LGPL,1.5.0 (2017-01),https://bitbucket.org/phat-code/phat,"Mature, no recent releases."
+CubicalRipser,C++,Python (cripser),Cubical PH for 2D/3D/4D images,LGPL-3.0,0.1.0 (2026-12),https://github.com/shizuo-kaji/CubicalRipser,For image and volume data.
+HomCloud,Python/C++,Python,"PH, inverse analysis (optimal cycles), cubical and alpha",GPL-3.0,5.5.0 (2026-11),https://homcloud.dev,Popular in materials science.
+teaspoon,Python,Python,TDA for time series and signals,see repository,1.6.3 (2026-11),https://github.com/TeaspoonTDA/teaspoon,Time-series focus.
+torch-topological,Python,Python (PyTorch),Topological layers and losses for deep learning,BSD-3-Clause,0.1.9 (2025-10),https://github.com/aidos-lab/pytorch-topological,Differentiable TDA in PyTorch.
+Ripser++,CUDA/C++,Python,GPU-accelerated Vietoris–Rips PH,MIT,1.1.2 (2021-05),https://github.com/simonzhang00/ripser-plusplus,No release since 2021.
+Ripserer.jl,Julia,Julia,"Rips, cubical, alpha PH; representatives; plotting",see repository,not verified,https://github.com/mtsch/Ripserer.jl,Main Julia option.
+TDA (R),R (C++ core),R,PH via GUDHI/Dionysus/PHAT; landscapes; confidence sets,GPL-3.0,1.9.4.1 (2026-12),https://cran.r-project.org/package=TDA,Statistics-oriented.
+TDAstats,R (C++ core),R,Rips PH via Ripser; plotting; hypothesis tests,GPL-3.0,0.4.2 (2026-02),https://cran.r-project.org/package=TDAstats,Lightweight R pipeline.
+Topology ToolKit (TTK),C++,"ParaView, Python, VTK","Scalar field topology: Morse–Smale complexes, contour trees, PH",BSD,1.4.0,https://topology-tool-kit.github.io,Scientific visualization focus.
