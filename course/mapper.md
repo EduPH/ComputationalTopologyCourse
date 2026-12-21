@@ -2,37 +2,99 @@
 
 > **Prerequisites:** [Simplicial complexes](simplicial-complexes.md)  
 > **Level:** introductory  
-> **Status:** stub
+> **Status:** draft
 
 ## Summary
 
-Mapper builds a simple graph summary of a high-dimensional dataset by covering the range of a filter function, clustering each piece, and connecting overlapping clusters. It is widely used for exploratory data analysis.
+Mapper builds a small graph that summarizes the shape of a high-dimensional dataset. It does this by covering the range of a **filter** (or lens) function, clustering the data points that fall in each piece of the cover, and connecting clusters that share points. The resulting graph shows branches, loops and flares that are hard to see in other ways. Mapper is widely used for exploratory data analysis, especially in biology and medicine.
 
 ## Content
 
-*To be written. Planned sections:*
+### The construction
 
-- Filter (lens) functions
-- Covers, resolution and overlap
-- Clustering and the nerve
-- Interpreting a Mapper graph
-- Stability and parameter choice
+Mapper takes four inputs:
+1. a dataset $X$, with a distance or a feature representation;
+2. a **filter function** $f : X \to \mathbb{R}^m$, usually with $m = 1$ or $2$;
+3. a **cover** $\mathcal{U} = \{U_1, \dots, U_n\}$ of the image $f(X)$ by overlapping sets (for example, overlapping intervals);
+4. a **clustering algorithm**.
+
+Then:
+1. For each $U_j$, take the **preimage** $f^{-1}(U_j) \subseteq X$.
+2. **Cluster** each preimage. Each cluster becomes a **node** of the Mapper graph.
+3. Connect two nodes with an **edge** if their clusters share at least one data point. (More generally, add a $k$-simplex when $k+1$ clusters share a point.)
+
+> **Mapper is a nerve.** The clusters form a cover of $X$ (the pullback cover, refined by clustering). The Mapper graph is the [nerve](simplicial-complexes.md#the-nerve-of-a-cover) of this cover.
+
+### Why it works: the Reeb graph
+
+For a continuous function $f : M \to \mathbb{R}$ on a space $M$, the **Reeb graph** is obtained by collapsing each connected component of each level set $f^{-1}(t)$ to a point. It records how level sets split and merge. Mapper is a discrete, multi-scale approximation of the Reeb graph. Its intervals play the role of level sets, and clustering plays the role of connected components. Under suitable conditions, Mapper converges to the Reeb graph as the cover gets finer.
+
+### Choosing the parameters
+
+| Parameter | Effect | Typical choice |
+|---|---|---|
+| Filter $f$ | Decides what the graph "looks along" | A coordinate, PCA or UMAP projection, density, eccentricity, a variable of interest (e.g. a clinical outcome) |
+| Resolution (number of intervals) | More intervals give more nodes and finer detail | 10–30 |
+| Overlap (gain) | More overlap gives more edges, and can merge features | 20–50 % |
+| Clustering | Decides what counts as connected | DBSCAN, single linkage |
+
+Mapper graphs can change a lot with these parameters. Good practice is to vary them and keep only features that persist across a range of choices. There is theory behind this: features of the 1D Mapper graph can be described with persistence diagrams (Carrière and Oudot), and there are statistical methods to choose parameters and assess significance.
+
+### Reading a Mapper graph
+
+- **Branches (flares)** often correspond to subpopulations, such as cell types or disease subgroups.
+- **Loops** can indicate cyclic processes, such as the cell cycle or periodic dynamics.
+- **Colouring nodes** by a variable (average outcome, cluster label) shows how that variable changes across the shape.
+
+A famous application found a subgroup of breast cancers with excellent survival, invisible to standard clustering, as a flare in a Mapper graph (Nicolau, Levine, Carlsson, 2011).
 
 ## Example
 
-*To be written.*
+Mapper of a noisy circle, using the $x$ coordinate as the filter, with [KeplerMapper](https://kepler-mapper.scikit-tda.org). The graph should be a cycle.
+
+```python
+import numpy as np
+import kmapper as km
+from sklearn.cluster import DBSCAN
+
+rng = np.random.default_rng(0)
+theta = rng.uniform(0, 2 * np.pi, 1000)
+X = np.c_[np.cos(theta), np.sin(theta)] + 0.05 * rng.standard_normal((1000, 2))
+
+mapper = km.KeplerMapper(verbose=0)
+lens = mapper.fit_transform(X, projection=[0])          # filter: x coordinate
+graph = mapper.map(lens, X,
+                   cover=km.Cover(n_cubes=10, perc_overlap=0.3),
+                   clusterer=DBSCAN(eps=0.2, min_samples=5))
+
+n_nodes = len(graph["nodes"])
+n_edges = sum(len(v) for v in graph["links"].values())
+print("nodes:", n_nodes, "edges:", n_edges)
+print("independent loops (edges - nodes + 1):", n_edges - n_nodes + 1)
+
+mapper.visualize(graph, path_html="circle_mapper.html", title="Mapper of a circle")
+```
+
+Open `circle_mapper.html` in a browser for an interactive view. Each interval of $x$ in the middle of the range contains two clusters (top and bottom of the circle), and the two ends close the loop.
 
 ## Exercises
 
-*To be written.*
+1. Describe the Mapper graph of a figure-eight curve, with the $x$ coordinate as filter. Then do the same with the $y$ coordinate as filter.
+2. What happens to the Mapper graph of the circle when the overlap is 0? When it is close to 100 %?
+3. Explain why Mapper with a constant filter function is just clustering.
+4. *(Coding)* Run Mapper on the scikit-learn digits dataset, with a 2D PCA projection as the filter. Colour the nodes by digit label using `color_values` in `visualize`.
 
 ## Related pages
 
-- [Applications](applications.md): Mapper in biology and medicine
-- [Software catalogue](../software/README.md): Mapper implementations
+- [Simplicial complexes](simplicial-complexes.md): Mapper is a nerve.
+- [Applications](applications.md): Mapper in biology and medicine.
+- [Software catalogue](../software/README.md): KeplerMapper, giotto-tda and GUDHI implement Mapper.
+- [Persistent homology](persistent-homology.md): a complementary way to summarize shape.
 
 ## References
 
 - G. Singh, F. Mémoli, G. Carlsson, "Topological methods for the analysis of high dimensional data sets and 3D object recognition", *SPBG*, 2007.
-- G. Carlsson, "Topology and data", *Bull. AMS* 46(2), 2009.
-- T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022.
+- M. Nicolau, A. J. Levine, G. Carlsson, "Topology based data analysis identifies a subgroup of breast cancers with a unique mutational profile and excellent survival", *PNAS* 108(17), 2011.
+- P. Y. Lum et al., "Extracting insights from the shape of complex data using topology", *Scientific Reports* 3, 2013.
+- M. Carrière, S. Oudot, "Structure and stability of the one-dimensional Mapper", *Found. Comput. Math.* 18, 2018.
+- T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022. Chapter 9.

@@ -6,22 +6,22 @@ This course is a set of independent topic pages, not a sequence of lectures. Eve
 
 | Topic | Level | Prerequisites | Status |
 |---|---|---|---|
-| [Simplicial complexes](simplicial-complexes.md) | introductory | — | stub |
-| [Simplicial homology over a field](simplicial-homology.md) | introductory | [Simplicial complexes](simplicial-complexes.md) | stub |
-| [Cubical complexes](cubical-complexes.md) | introductory | [Simplicial complexes](simplicial-complexes.md) | stub |
-| [Filtrations](filtrations.md) | introductory | [Simplicial complexes](simplicial-complexes.md), [Simplicial homology over a field](simplicial-homology.md) | stub |
-| [Persistent homology](persistent-homology.md) | introductory | [Filtrations](filtrations.md), [Simplicial homology over a field](simplicial-homology.md) | stub |
-| [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md) | introductory | [Persistent homology](persistent-homology.md) | stub |
-| [Computing persistent homology](computing-persistence.md) | intermediate | [Persistent homology](persistent-homology.md) | stub |
-| [Stability and distances between diagrams](stability-and-distances.md) | intermediate | [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md) | stub |
-| [Complexes from data: Vietoris–Rips, Čech and alpha](complexes-from-data.md) | introductory | [Simplicial complexes](simplicial-complexes.md), [Filtrations](filtrations.md) | stub |
-| [Mapper](mapper.md) | introductory | [Simplicial complexes](simplicial-complexes.md) | stub |
-| [Discrete Morse theory](discrete-morse-theory.md) | intermediate | [Simplicial homology over a field](simplicial-homology.md) | stub |
-| [Multiparameter persistence](multiparameter-persistence.md) | advanced | [Persistent homology](persistent-homology.md), [Filtrations](filtrations.md) | stub |
-| [Vines and vineyards](vineyards.md) | intermediate | [Persistent homology](persistent-homology.md), [Computing persistent homology](computing-persistence.md), [Stability and distances between diagrams](stability-and-distances.md) | stub |
-| [Canopies and persistence bundles](canopies.md) | advanced | [Vines and vineyards](vineyards.md) | stub |
-| [Vectorizations and machine learning](vectorizations-and-ml.md) | intermediate | [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md), [Stability and distances between diagrams](stability-and-distances.md) | stub |
-| [Applications](applications.md) | introductory | [Persistent homology](persistent-homology.md) | stub |
+| [Simplicial complexes](simplicial-complexes.md) | introductory | — | draft |
+| [Simplicial homology over a field](simplicial-homology.md) | introductory | [Simplicial complexes](simplicial-complexes.md) | draft |
+| [Cubical complexes](cubical-complexes.md) | introductory | [Simplicial complexes](simplicial-complexes.md) | draft |
+| [Filtrations](filtrations.md) | introductory | [Simplicial complexes](simplicial-complexes.md), [Simplicial homology over a field](simplicial-homology.md) | draft |
+| [Persistent homology](persistent-homology.md) | introductory | [Filtrations](filtrations.md), [Simplicial homology over a field](simplicial-homology.md) | draft |
+| [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md) | introductory | [Persistent homology](persistent-homology.md) | draft |
+| [Computing persistent homology](computing-persistence.md) | intermediate | [Persistent homology](persistent-homology.md) | draft |
+| [Stability and distances between diagrams](stability-and-distances.md) | intermediate | [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md) | draft |
+| [Complexes from data: Vietoris–Rips, Čech and alpha](complexes-from-data.md) | introductory | [Simplicial complexes](simplicial-complexes.md), [Filtrations](filtrations.md) | draft |
+| [Mapper](mapper.md) | introductory | [Simplicial complexes](simplicial-complexes.md) | draft |
+| [Discrete Morse theory](discrete-morse-theory.md) | intermediate | [Simplicial homology over a field](simplicial-homology.md) | draft |
+| [Multiparameter persistence](multiparameter-persistence.md) | advanced | [Persistent homology](persistent-homology.md), [Filtrations](filtrations.md) | draft |
+| [Vines and vineyards](vineyards.md) | intermediate | [Persistent homology](persistent-homology.md), [Computing persistent homology](computing-persistence.md), [Stability and distances between diagrams](stability-and-distances.md) | draft |
+| [Canopies and persistence bundles](canopies.md) | advanced | [Vines and vineyards](vineyards.md) | draft |
+| [Vectorizations and machine learning](vectorizations-and-ml.md) | intermediate | [Persistence diagrams and barcodes](persistence-diagrams-and-barcodes.md), [Stability and distances between diagrams](stability-and-distances.md) | draft |
+| [Applications](applications.md) | introductory | [Persistent homology](persistent-homology.md) | draft |
 
 ## Map of topics
 

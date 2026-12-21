@@ -2,6 +2,8 @@
 
 A living, wiki-style introduction to **computational topology** and **applied algebraic topology** (often called Topological Data Analysis, or TDA).
 
+> **About this repository.** The content was generated with AI assistance. It will be checked and updated manually, little by little, so please read it critically and [report anything that looks wrong](../../issues/new/choose). The goal is a living repository that grows with the needs of the community and is useful to anyone interested in the field.
+
 There is no fixed syllabus or timeline. Every page is self-contained, lists its prerequisites, and links to related pages, so you can enter wherever your interest takes you.
 
 ## Start here
