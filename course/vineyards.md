@@ -120,3 +120,10 @@ The main vine moves downwards, towards the diagonal. Its death time shrinks as t
 - C. M. Topaz, L. Ziegelmeier, T. Halverson, "Topological data analysis of biological aggregation models", *PLoS ONE* 10(5), 2015.
 - M. Hickok, "Persistence diagram bundles: a multidimensional generalization of vineyards", arXiv:2210.05124, 2022.
 - H. Edelsbrunner, J. Harer, *Computational Topology: An Introduction*, AMS, 2010. Chapter VIII.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- E. W. Chambers, C. Fillmore, S. S. Mukherjee, R. Roy et al., "The Singular Source of Vineyard Monodromy", [arXiv:2607.01046](https://arxiv.org/abs/2607.01046), 2026 (what causes monodromy in the plane).
+- E. Chambers, C. Fillmore, S. S. Mukherjee, R. Roy et al., "A Reidemeister-type theorem for vineyards", [arXiv:2611.23099](https://arxiv.org/abs/2611.23099), 2026 (the local moves that change a closed vineyard).
+- M. Hull, T. Payne, T. Weighill, "Real Tree Vineyards have Vines", [arXiv:2610.20046](https://arxiv.org/abs/2610.20046), 2026 (a proof that every vineyard splits into vines).
+- E. Chambers, S. S. Mukherjee, R. Roy, M. Wintraecken, "Visualising persistence transforms and bifurcation sets: Bouquet2D and BouquetPHT", [arXiv:2612.03893](https://arxiv.org/abs/2612.03893), 2026 (interactive web tools for exploring vineyards).

@@ -139,3 +139,8 @@ There are only finitely many distinct templates, as Hickok's theorem predicts. B
 - M. Hickok, "Persistence diagram bundles: a multidimensional generalization of vineyards", arXiv:2210.05124, 2022.
 - D. Cohen-Steiner, H. Edelsbrunner, D. Morozov, "Vines and vineyards by updating persistence in linear time", *SoCG*, 2006.
 - K. Turner, S. Mukherjee, D. M. Boyer, "Persistent homology transform for modeling shapes and surfaces", *Information and Inference* 3(4), 2014.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- E. W. Chambers, C. Fillmore, S. S. Mukherjee, R. Roy et al., "The Singular Source of Vineyard Monodromy", [arXiv:2607.01046](https://arxiv.org/abs/2607.01046), 2026 (what causes monodromy in the plane).
+- E. Chambers, S. S. Mukherjee, R. Roy, M. Wintraecken, "Visualising persistence transforms and bifurcation sets: Bouquet2D and BouquetPHT", [arXiv:2612.03893](https://arxiv.org/abs/2612.03893), 2026 (interactive web tools that show monodromy).

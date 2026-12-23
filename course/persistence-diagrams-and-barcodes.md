@@ -125,3 +125,7 @@ Both panels show the same thing. In the diagram, the circle is the single $H_1$ 
 - R. Ghrist, "Barcodes: the persistent topology of data", *Bull. AMS* 45(1), 2008.
 - H. Edelsbrunner, J. Harer, *Computational Topology: An Introduction*, AMS, 2010. Chapter VII.
 - B. T. Fasy, F. Lecci, A. Rinaldo, L. Wasserman, S. Balakrishnan, A. Singh, "Confidence sets for persistence diagrams", *Ann. Statist.* 42(6), 2014.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- P. Bagchi, E. Bae, A. Mitra, A. D. Silberman et al., "Where Do Two Populations of Persistence Diagrams Differ? Calibrated Local Inference at a Fixed Budget", [arXiv:2610.08292](https://arxiv.org/abs/2610.08292), 2026 (locating the regions where two groups of diagrams differ).

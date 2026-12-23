@@ -154,3 +154,8 @@ The complex has 54 simplices, but only 4 are critical: $m = (1, 2, 1)$. This is 
 - K. Mischaikow, V. Nanda, "Morse theory for filtrations and efficient computation of persistent homology", *Discrete Comput. Geom.* 50, 2013.
 - V. Robins, P. J. Wood, A. P. Sheppard, "Theory and algorithms for constructing discrete Morse complexes from grayscale digital images", *IEEE TPAMI* 33(8), 2011.
 - T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- B. Furmanek, J. Mazur, M. Soriano-Trigueros, "How far is a complex from admitting a perfect discrete Morse function?" [arXiv:2612.07313](https://arxiv.org/abs/2612.07313), 2026 (measuring how far a complex is from having a perfect discrete Morse function).
+- K. Woytowich, N. Nnadi, E. Munch, "Updating a Discrete Morse Vector Field for a Lower Star Filtration Vineyard", [arXiv:2609.31954](https://arxiv.org/abs/2609.31954), 2026 (updating a discrete vector field as the filtration changes).

@@ -170,3 +170,9 @@ print("H1:", [p for p in ours if p[0] == 1 and p[2] - p[1] > 0.1])
 - V. de Silva, D. Morozov, M. Vejdemo-Johansson, "Dualities in persistent (co)homology", *Inverse Problems* 27, 2011.
 - U. Bauer, "Ripser: efficient computation of Vietoris–Rips persistence barcodes", *J. Appl. Comput. Topol.* 5, 2021.
 - N. Otter, M. A. Porter, U. Tillmann, P. Grindrod, H. A. Harrington, "A roadmap for the computation of persistent homology", *EPJ Data Science* 6, 2017.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- C. Kapulkin, N. Kershaw, "RedZeD: Computing persistent homology by Reduction to Zero Differentials", [arXiv:2606.06310](https://arxiv.org/abs/2606.06310), 2026 (a new algorithm for Vietoris–Rips persistence).
+- B. Giunti, E. Wright, "Realizing the worst-case complexity for barcode reduction of Vietoris-Rips filtrations", [arXiv:2612.02255](https://arxiv.org/abs/2612.02255), 2026 (Vietoris–Rips filtrations that reach the worst case of the reduction).
+- T. K. Dey, R. Tinarrage, "Computing Integral Persistence Efficiently", [arXiv:2611.35324](https://arxiv.org/abs/2611.35324), 2026 (barcodes over all fields at once).

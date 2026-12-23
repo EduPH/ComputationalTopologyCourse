@@ -178,3 +178,7 @@ print(st.betti_numbers())                     # [1, 0, 1]
 - H. Edelsbrunner, J. Harer, *Computational Topology: An Introduction*, AMS, 2010. Chapter IV.
 - A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002. Sections 2.1 and 3.A.
 - T. Kaczynski, K. Mischaikow, M. Mrozek, *Computational Homology*, Springer, 2004.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- T. K. Dey, R. Tinarrage, "Computing Integral Persistence Efficiently", [arXiv:2611.35324](https://arxiv.org/abs/2611.35324), 2026 (how torsion makes the answer depend on the field).

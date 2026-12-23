@@ -145,3 +145,10 @@ The alpha complex has under two thousand simplices against several million for R
 - D. R. Sheehy, "Linear-size approximations to the Vietoris–Rips filtration", *Discrete Comput. Geom.* 49, 2013.
 - J.-D. Boissonnat, S. Pritam, "Edge collapse and persistence of flag complexes", *SoCG*, 2020.
 - F. Chazal, B. Michel, "An introduction to topological data analysis: fundamental and practical aspects for data scientists", *Frontiers in AI* 4, 2021.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- H. B. Bjerkevik, B. Giunti, A. Schenfisch, M. Scolamiero, "Veločech: Fast computation of Čech persistent homology in high dimension", [arXiv:2612.07128](https://arxiv.org/abs/2612.07128), 2026 (exact and fast Čech persistence).
+- F. Graf, P. Pellizzoni, "The Flood Complex: Sharper Guarantees and Faster Computation", [arXiv:2612.22594](https://arxiv.org/abs/2612.22594), 2026 (guarantees for the Flood complex).
+- O. Chubet, S. Raghvendra, D. R. Sheehy, "Combinatorial Sparsification of Vietoris-Rips Filtrations", [arXiv:2612.27430](https://arxiv.org/abs/2612.27430), 2026 (sparse Vietoris–Rips filtrations for any metric).
+- K. McCabe, "Lower Bounds for Approximating the Vietoris-Rips Filtration", [arXiv:2607.06524](https://arxiv.org/abs/2607.06524), 2026 (why linear-size approximations need assumptions on the data).

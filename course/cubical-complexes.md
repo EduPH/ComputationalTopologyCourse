@@ -119,3 +119,8 @@ The output shows three long-lived $H_0$ classes, one for each dark disk and one 
 
 - T. Kaczynski, K. Mischaikow, M. Mrozek, *Computational Homology*, Springer, 2004. Chapters 2 and 4.
 - S. Kaji, T. Sudo, K. Ahara, "Cubical Ripser: software for computing persistent homology of image and volume data", arXiv:2005.12692, 2020.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- F. Wang, H. Wagner, R. Chowdhury, C. Chen, "GPU-Accelerated Computation of Persistent Homology for Topological Analysis of Image Data", [arXiv:2610.10959](https://arxiv.org/abs/2610.10959), 2026 (persistence of 2D and 3D images on the GPU, with open-source code).
+- A. H. Berger, M. Fontana, D. Rueckert, J. C. Paetzold et al., "Sparse cubical complexes for efficient topology-preservation in image data", [arXiv:2609.37177](https://arxiv.org/abs/2609.37177), 2026 (cheaper cubical persistence for segmentation losses).

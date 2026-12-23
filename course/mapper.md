@@ -140,3 +140,9 @@ Open `circle_mapper.html` in a browser for an interactive view. Each interval of
 - E. Paluzo-Hidalgo, "Latent space topology evolution in multilayer perceptrons", [arXiv:2506.01569](https://arxiv.org/abs/2506.01569), 2025.
 - M. Carrière, S. Oudot, "Structure and stability of the one-dimensional Mapper", *Found. Comput. Math.* 18, 2018.
 - T. K. Dey, Y. Wang, *Computational Topology for Data Analysis*, Cambridge University Press, 2022. Chapter 9.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- A. Sen, S. Singh, S. P. Tiwari, "A Three Axis Evaluation Framework for Mapper Algorithms", [arXiv:2606.21688](https://arxiv.org/abs/2606.21688), 2026 (a comparison of Mapper variants, with practical guidelines).
+- I. Ghosh, E. Munch, S. Percival, B. Wang, "Constructing Functional Distortion Maps from Mapper Graph Interleavings", [arXiv:2612.06797](https://arxiv.org/abs/2612.06797), 2026 (comparing two Mapper graphs).
+- R. Belton, P. Schnider, "The Inverse Mapper Problem for Two-Dimensional Data", [arXiv:2610.30380](https://arxiv.org/abs/2610.30380), 2026 (which graphs Mapper can produce).

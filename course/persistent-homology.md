@@ -140,3 +140,8 @@ Note the convention: ripser.py uses the edge length as the filtration value, as 
 - R. Ghrist, "Barcodes: the persistent topology of data", *Bull. AMS* 45(1), 2008.
 - W. Crawley-Boevey, "Decomposition of pointwise finite-dimensional persistence modules", *J. Algebra Appl.* 14, 2015.
 - S. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS, 2015.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- P. Frosini, U. Fugacci, N. Quercioli, F. Tombari, "Persistent Homology and Equivariance in Data Analysis: A Topological Introduction", [arXiv:2606.21084](https://arxiv.org/abs/2606.21084), 2026 (an introductory book that builds the theory from functions rather than point clouds).
+- V. P. Grande, M. Meila, "Selecting Interpretable Circular Coordinates from Data", [arXiv:2607.08230](https://arxiv.org/abs/2607.08230), 2026 (how to find out what a detected loop means).

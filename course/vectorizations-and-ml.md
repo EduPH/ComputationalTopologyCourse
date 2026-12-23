@@ -152,3 +152,9 @@ Both vectorizations separate the classes easily, because the circle has one prom
 - M. Carrière, F. Chazal, Y. Ike, T. Lacombe, M. Royer, Y. Umeda, "PersLay: a neural network layer for persistence diagrams and new graph topological signatures", *AISTATS*, 2020.
 - M. Moor, M. Horn, B. Rieck, K. Borgwardt, "Topological autoencoders", *ICML*, 2020.
 - F. Chazal, B. Michel, "An introduction to topological data analysis: fundamental and practical aspects for data scientists", *Frontiers in AI* 4, 2021.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- E. Heo, G. Kim, J. Yoo, "Persistence Positional Encoding: A Minimal Transformer Recipe for Persistence Diagrams", [arXiv:2610.17848](https://arxiv.org/abs/2610.17848), 2026 (a simple Transformer baseline, with a shared comparison protocol).
+- N. Blaser, O. H. Gardaa, L. M. Salbu, E. X. Wang et al., "Encoding the Euler Characteristic Transform", [arXiv:2606.10824](https://arxiv.org/abs/2606.10824), 2026 (a continuous encoding of the Euler characteristic transform).
+- M. Hajij, V. P. Grande, T. Papamarkou, T. Birdal et al., "Fundamentals of Topological Deep Learning: Domains, Operators, and Architectures", [arXiv:2612.26624](https://arxiv.org/abs/2612.26624), 2026 (a book-length foundation for topological deep learning).

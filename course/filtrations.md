@@ -128,3 +128,7 @@ print(st.persistence_intervals_in_dimension(0))
 
 - H. Edelsbrunner, J. Harer, *Computational Topology: An Introduction*, AMS, 2010. Chapters VII and VIII.
 - S. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS, 2015. Chapter 2.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- P. Frosini, U. Fugacci, N. Quercioli, F. Tombari, "Persistent Homology and Equivariance in Data Analysis: A Topological Introduction", [arXiv:2606.21084](https://arxiv.org/abs/2606.21084), 2026 (an introductory book that starts from filtrations given by functions).

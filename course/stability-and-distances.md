@@ -130,3 +130,9 @@ The bottleneck distance stays below a small multiple of `eps`, as the Rips stabi
 - P. Skraba, K. Turner, "Wasserstein stability for persistence diagrams", arXiv:2006.16824, 2020.
 - M. Kerber, D. Morozov, A. Nigmetov, "Geometry helps to compare persistence diagrams", *J. Exp. Algorithmics* 22, 2017.
 - S. Oudot, *Persistence Theory: From Quiver Representations to Data Analysis*, AMS, 2015.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- C.-S. Hu, "The Bottleneck Distance: Clarifications, Examples, and Limitations", [arXiv:2612.33017](https://arxiv.org/abs/2612.33017), 2026 (an expository note with proofs and examples).
+- M. Moy, "Matrix Algebra for Persistence Modules Yields a Proof of the Isometry Theorem", [arXiv:2608.18517](https://arxiv.org/abs/2608.18517), 2026 (a simple proof of the isometry theorem using matrix reduction).
+- M. Nöhre, T. Hanika, "The Robustness of Persistent Homology Under Imputation-Induced Perturbations", [arXiv:2612.07257](https://arxiv.org/abs/2612.07257), 2026 (how filling in missing values affects the diagrams).

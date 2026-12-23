@@ -171,3 +171,9 @@ The periodic signal produces one prominent $H_1$ class (a loop in the embedding)
 - E. Paluzo-Hidalgo, "Latent space topology evolution in multilayer perceptrons", arXiv:2506.01569, 2025.
 - R. Rabadán, A. J. Blumberg, *Topological Data Analysis for Genomics and Evolution*, Cambridge University Press, 2019.
 - G. Carlsson, "Topology and data", *Bull. AMS* 46(2), 2009.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- H. Yang, B. H. Lee, A. Grapin-Botton, H. A. Harrington et al., "Topological Inference for Organoids", [arXiv:2609.27668](https://arxiv.org/abs/2609.27668), 2026 (biology: inferring physical parameters from images).
+- E. Kibisi, O. Abawonse, D. Woukeng, "Topology-Informed Survival Analysis of Breast Cancer Patients Using the Mapper Algorithm", [arXiv:2607.15022](https://arxiv.org/abs/2607.15022), 2026 (medicine: Mapper and survival analysis).
+- M. M. Wyatt, N. Triantafyllou, S. R. Furlanetto, H. Umeda et al., "Constraining reionization with persistent homology: a novel summary statistic for wide-field Lyman-α emitter observations", [arXiv:2609.36092](https://arxiv.org/abs/2609.36092), 2026 (cosmology: Betti-0 curves of galaxy positions).

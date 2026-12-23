@@ -168,7 +168,7 @@
     };
     if (window.mermaid) { run(); return; }
     const s = document.createElement("script");
-    s.src = "site/vendor/mermaid.min.js"; s.onload = run;
+    s.src = "site/vendor/mermaid.min.js?v=2"; s.onload = run;
     document.head.appendChild(s);
     document.addEventListener("themechange", run);
   }

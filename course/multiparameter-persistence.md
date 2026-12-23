@@ -155,3 +155,10 @@ With Rips alone, the circle's $H_1$ bar is only about 3.5 times longer than the 
 - O. Vipond, "Multiparameter persistence landscapes", *JMLR* 21, 2020.
 - M. Carrière, A. Blumberg, "Multiparameter persistence image for topological machine learning", *NeurIPS*, 2020.
 - D. Loiseaux, L. Scoccola, M. Carrière, M. B. Botnan, S. Oudot, "Stable vectorization of multiparameter persistent homology using signed barcodes as measures", *NeurIPS*, 2023.
+
+**Recent preprints (2026).** New work related to this page, not yet part of the settled material. More in the [literature updates](../literature/README.md).
+
+- Á. J. Alonso, M. Kerber, "Compressed and Approximate Degree-Rips Bifiltrations", [arXiv:2612.35389](https://arxiv.org/abs/2612.35389), 2026 (smaller degree-Rips bifiltrations).
+- M. Clémot, J. Digne, J. Tierny, "The sublevel Flood bifiltration: towards scalable 2-parameter persistent homology", [arXiv:2610.05441](https://arxiv.org/abs/2610.05441), 2026 (a scalable bifiltration for large point sets).
+- T. K. Dey, S. Varshney, "Computing Homology Presentations from 3-parameter Filtrations Efficiently", [arXiv:2612.15321](https://arxiv.org/abs/2612.15321), 2026 (computing presentations with three parameters).
+- T. K. Dey, M. Lavrenko, "Decomposing Persistence Modules Efficiently in Theory and Practice", [arXiv:2612.00575](https://arxiv.org/abs/2612.00575), 2026 (splitting a module into indecomposables).
