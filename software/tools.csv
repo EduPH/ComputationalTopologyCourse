@@ -7,7 +7,7 @@ KeplerMapper,Python,Python,"Mapper, interactive HTML visualizations",MIT,2.1.0 (
 giotto-tda,Python (C++ core),Python,"PH, Mapper, vectorizations; scikit-learn API",AGPL-3.0,0.6.2 (2024-05),https://github.com/giotto-ai/giotto-tda,No release since 2024.
 giotto-ph,Python (C++ core),Python,Multicore Vietoris–Rips PH,AGPL-3.0,0.2.4 (2024-05),https://github.com/giotto-ai/giotto-ph,Backend of giotto-tda.
 Dionysus 2,C++,Python,"PH, zigzag, cohomology, vineyards",BSD-3-Clause-LBNL,2.2.3 (2026-06),https://mrzv.org/software/dionysus2/,Good for less common variants (zigzag).
-Oineus,C++,Python,"PH, parallel reduction, differentiable persistence",BSD,0.9.39 (2026-10),https://github.com/mrzv/oineus,Actively developed.
+Oineus,C++,Python,"PH, parallel reduction, differentiable persistence",BSD,0.9.39 (2026-10),https://github.com/anigmetov/oineus,Actively developed.
 PHAT,C++,Python,Boundary matrix reduction algorithms,LGPL,1.5.0 (2017-01),https://bitbucket.org/phat-code/phat,"Mature, no recent releases."
 Perseus (perseus-tda),C++,"Python, CLI","PH over Q with certified list of primes where the barcode differs, or over any prime field; Rips, cubical, simplicial input; integral homology and torsion; magnitude homology",MIT,6.1.0 (2026-11),https://people.maths.ox.ac.uk/nanda/perseus/,Uses discrete Morse theory; `pip install perseus-tda`.
 CubicalRipser,C++,Python (cripser),Cubical PH for 2D/3D/4D images,LGPL-3.0,0.1.0 (2026-12),https://github.com/shizuo-kaji/CubicalRipser,For image and volume data.

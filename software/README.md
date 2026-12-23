@@ -14,7 +14,7 @@ A catalogue of libraries and tools for computational topology.
 | Use one library that does almost everything | [GUDHI](https://gudhi.inria.fr) |
 | Work with images or 3D volumes | [CubicalRipser](https://github.com/shizuo-kaji/CubicalRipser), GUDHI cubical complexes |
 | Explore a dataset with Mapper | [KeplerMapper](https://kepler-mapper.scikit-tda.org), GUDHI |
-| Put topology into a deep learning model | [torch-topological](https://github.com/aidos-lab/pytorch-topological), [Oineus](https://github.com/mrzv/oineus) |
+| Put topology into a deep learning model | [torch-topological](https://github.com/aidos-lab/pytorch-topological), [Oineus](https://github.com/anigmetov/oineus) |
 | Use a scikit-learn style pipeline | [giotto-tda](https://github.com/giotto-ai/giotto-tda) |
 | Go beyond one parameter (multiparameter persistence) | [multipers](https://github.com/DavidLapous/multipers), [RIVET](https://github.com/rivetTDA/rivet), [MPIntInv](https://github.com/Enhao-Liu/MPIntInv) |
 | Track persistence as a filtration changes (vineyards) | [Dionysus 2](https://mrzv.org/software/dionysus2/) |
@@ -36,7 +36,7 @@ A catalogue of libraries and tools for computational topology.
 | [giotto-tda](https://github.com/giotto-ai/giotto-tda) | Python (C++ core) | Python | PH, Mapper, vectorizations; scikit-learn API | AGPL-3.0 | 0.6.2 (2024-05) | No release since 2024. |
 | [giotto-ph](https://github.com/giotto-ai/giotto-ph) | Python (C++ core) | Python | Multicore Vietoris–Rips PH | AGPL-3.0 | 0.2.4 (2024-05) | Backend of giotto-tda. |
 | [Dionysus 2](https://mrzv.org/software/dionysus2/) | C++ | Python | PH, zigzag, cohomology, vineyards | BSD-3-Clause-LBNL | 2.2.3 (2026-06) | Good for less common variants (zigzag). |
-| [Oineus](https://github.com/mrzv/oineus) | C++ | Python | PH, parallel reduction, differentiable persistence | BSD | 0.9.39 (2026-10) | Actively developed. |
+| [Oineus](https://github.com/anigmetov/oineus) | C++ | Python | PH, parallel reduction, differentiable persistence | BSD | 0.9.39 (2026-10) | Actively developed. |
 | [PHAT](https://bitbucket.org/phat-code/phat) | C++ | Python | Boundary matrix reduction algorithms | LGPL | 1.5.0 (2017-01) | Mature, no recent releases. |
 | [Perseus (perseus-tda)](https://people.maths.ox.ac.uk/nanda/perseus/) | C++ | Python, CLI | PH over Q with certified list of primes where the barcode differs, or over any prime field; Rips, cubical, simplicial input; integral homology and torsion; magnitude homology | MIT | 6.1.0 (2026-11) | Uses discrete Morse theory; `pip install perseus-tda`. |
 | [CubicalRipser](https://github.com/shizuo-kaji/CubicalRipser) | C++ | Python (cripser) | Cubical PH for 2D/3D/4D images | LGPL-3.0 | 0.1.0 (2026-12) | For image and volume data. |
